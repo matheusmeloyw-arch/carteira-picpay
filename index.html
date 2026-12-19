@@ -343,7 +343,13 @@
 
     .eye-btn { background: transparent; border: none; color: #FFFFFF; padding: 4px; cursor: pointer; }
     .cdi-sub { font-size: 13.5px; color: rgba(255, 255, 255, 0.9); margin-top: 4px; }
-    .card-actions { display: grid; grid-template-columns: 1fr; margin-top: 18px; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
 
     .card-act-btn {
       width: 100%;
@@ -779,7 +785,7 @@
   <!-- Tela de bloqueio simulada (visual iPhone) -->
   <div id="lockScreen" class="lockscreen" onclick="closeLockScreen()">
     <div id="lockDate" class="lock-date">Sexta-feira, 18 de dezembro</div>
-    <div id="lockClock" class="lock-clock">21:54</div>
+    <div id="lockClock" class="lock-clock">22:03</div>
 
     <div class="lock-card">
       <div class="notif-icon">P</div>
@@ -870,7 +876,8 @@
         <div class="cdi-sub">Pode render 102% do CDI</div>
 
         <div class="card-actions">
-          <button class="card-act-btn" type="button" onclick="openSendModal()">Transferir via Pix</button>
+          <button class="card-act-btn" type="button" onclick="openPanel()">Trazer saldo</button>
+          <button class="card-act-btn" type="button" onclick="openSendModal()">Guardar</button>
         </div>
       </div>
 
