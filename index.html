@@ -46,7 +46,7 @@
       flex-shrink: 0;
     }
 
-    /* Banner de notificação no topo (safe-area iOS) */
+    /* Banner de notificacao no topo (safe-area iOS) */
     .notif-banner {
       position: fixed;
       top: calc(var(--safe-top) + 8px);
@@ -90,10 +90,7 @@
       flex-shrink: 0;
     }
 
-    .notif-body {
-      flex: 1;
-      min-width: 0;
-    }
+    .notif-body { flex: 1; min-width: 0; }
 
     .notif-top {
       display: flex;
@@ -109,9 +106,7 @@
       letter-spacing: 0.04em;
     }
 
-    .notif-time {
-      color: #A6A6B2;
-    }
+    .notif-time { color: #A6A6B2; }
 
     .notif-sender {
       font-size: 14.5px;
@@ -128,22 +123,12 @@
       margin-top: 2px;
     }
 
-    .notif-val {
-      color: #4BF09A;
-      font-weight: 700;
-    }
+    .notif-val { color: #4BF09A; font-weight: 700; }
 
-    /* Controle de telas */
-    .screen {
-      display: none;
-      min-height: 100vh;
-    }
+    .screen { display: none; min-height: 100vh; }
+    .screen.active { display: block; }
 
-    .screen.active {
-      display: block;
-    }
-
-    /* ============== TELA 1: INÍCIO ============== */
+    /* ============== TELA 1: INICIO ============== */
     .home-hero {
       background: var(--pic-green);
       color: #FFFFFF;
@@ -172,6 +157,14 @@
       overflow: hidden;
       flex-shrink: 0;
       cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .avatar-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .search-pill {
@@ -259,10 +252,7 @@
       font-weight: 600;
     }
 
-    .mini-banks {
-      display: flex;
-      align-items: center;
-    }
+    .mini-banks { display: flex; align-items: center; }
 
     .mini-bank {
       width: 22px;
@@ -298,11 +288,7 @@
       color: rgba(255, 255, 255, 0.96);
     }
 
-    .account-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .account-label { display: inline-flex; align-items: center; gap: 7px; }
 
     .ver-extrato-btn {
       background: transparent;
@@ -329,6 +315,9 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.28);
+      text-underline-offset: 4px;
     }
 
     .eye-btn {
@@ -347,12 +336,12 @@
 
     .card-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr;
       margin-top: 18px;
     }
 
     .card-act-btn {
+      width: 100%;
       border: none;
       background: var(--pic-green-btn);
       color: #FFFFFF;
@@ -378,13 +367,8 @@
       background: rgba(255, 255, 255, 0.45);
     }
 
-    .dot.active {
-      width: 8px;
-      height: 8px;
-      background: #FFFFFF;
-    }
+    .dot.active { width: 8px; height: 8px; background: #FFFFFF; }
 
-    /* Corpo branco */
     .home-body {
       padding: 22px 18px calc(var(--safe-bottom) + 115px);
       background: #FFFFFF;
@@ -424,10 +408,7 @@
       justify-content: center;
     }
 
-    .quick-box.green {
-      background: var(--pic-green-icon);
-      color: #FFFFFF;
-    }
+    .quick-box.green { background: var(--pic-green-icon); color: #FFFFFF; }
 
     .quick-label {
       font-size: 12.5px;
@@ -454,27 +435,9 @@
       overflow: hidden;
     }
 
-    .mc-circles {
-      display: flex;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .mc-c1 {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #EB001B;
-    }
-
-    .mc-c2 {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #F79E1B;
-      margin-left: -6px;
-      opacity: 0.92;
-    }
+    .mc-circles { display: flex; align-items: center; margin-bottom: 24px; }
+    .mc-c1 { width: 18px; height: 18px; border-radius: 50%; background: #EB001B; }
+    .mc-c2 { width: 18px; height: 18px; border-radius: 50%; background: #F79E1B; margin-left: -6px; opacity: 0.92; }
 
     .cards-banner-text {
       font-size: 20px;
@@ -483,7 +446,6 @@
       max-width: 82%;
     }
 
-    /* Botão flutuante preto Pagar */
     .floating-pay {
       position: fixed;
       right: 16px;
@@ -503,7 +465,6 @@
       z-index: 40;
     }
 
-    /* Barra inferior */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -542,7 +503,7 @@
       box-shadow: 0 4px 12px rgba(35, 150, 117, 0.35);
     }
 
-    /* ============== TELA 2: ÁREA PIX ============== */
+    /* ============== TELA 2: AREA PIX ============== */
     .pix-screen {
       background: var(--pic-bg);
       padding-bottom: calc(var(--safe-bottom) + 28px);
@@ -575,12 +536,7 @@
       cursor: pointer;
     }
 
-    .pix-title {
-      font-size: 27px;
-      font-weight: 700;
-      margin: 0;
-      color: var(--ink);
-    }
+    .pix-title { font-size: 27px; font-weight: 700; margin: 0; color: var(--ink); }
 
     .pix-card {
       margin: 12px 0;
@@ -589,11 +545,7 @@
       padding: 18px;
     }
 
-    .pix-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
+    .pix-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
     .pix-action {
       display: flex;
@@ -615,10 +567,7 @@
       justify-content: center;
     }
 
-    .pix-tile.green {
-      background: var(--pic-green-icon);
-      color: #FFFFFF;
-    }
+    .pix-tile.green { background: var(--pic-green-icon); color: #FFFFFF; }
 
     .pix-badge-12x {
       background: #0F1011;
@@ -646,11 +595,7 @@
       margin-bottom: 6px;
     }
 
-    .pix-sub-title {
-      font-size: 17.5px;
-      font-weight: 700;
-      margin: 0;
-    }
+    .pix-sub-title { font-size: 17.5px; font-weight: 700; margin: 0; }
 
     .gear-circle {
       width: 38px;
@@ -662,17 +607,9 @@
       justify-content: center;
     }
 
-    .pix-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
+    .pix-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
 
-    .dashed-row {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 12px;
-    }
+    .dashed-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
 
     .dashed-box {
       border: 1.5px dashed #DFDFE4;
@@ -689,12 +626,7 @@
       cursor: pointer;
     }
 
-    .contacts-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .contacts-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
 
     .contact-item {
       display: flex;
@@ -718,25 +650,15 @@
       margin-bottom: 8px;
     }
 
-    .contact-name {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink);
+    .contact-name, .contact-bank {
       width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .contact-bank {
-      font-size: 12px;
-      color: var(--muted);
-      width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
+    .contact-name { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+    .contact-bank { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .btn-all-contacts {
       width: 100%;
@@ -763,9 +685,7 @@
       z-index: 10000;
     }
 
-    .modal-bg.open {
-      display: flex;
-    }
+    .modal-bg.open { display: flex; }
 
     .modal-box {
       width: 100%;
@@ -785,11 +705,7 @@
       margin-bottom: 14px;
     }
 
-    .modal-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
 
     .modal-close {
       width: 32px;
@@ -824,9 +740,7 @@
       flex-shrink: 0;
     }
 
-    .field {
-      margin-bottom: 12px;
-    }
+    .field { margin-bottom: 12px; }
 
     .label {
       display: block;
@@ -847,11 +761,7 @@
       font-family: inherit;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn-main {
       width: 100%;
@@ -893,7 +803,10 @@
   </style>
 </head>
 <body>
-  <!-- Banner de notificação -->
+  <!-- Input oculto para trocar a foto do avatar -->
+  <input id="photoInput" type="file" accept="image/*" style="display:none;" />
+
+  <!-- Banner de notificacao -->
   <div id="notifBanner" class="notif-banner" role="alert">
     <div class="notif-icon">P</div>
     <div class="notif-body">
@@ -908,12 +821,12 @@
     </div>
   </div>
 
-  <!-- ============== TELA 1: INÍCIO ============== -->
+  <!-- ============== TELA 1: INICIO ============== -->
   <section id="homeScreen" class="screen active">
     <header class="home-hero">
       <div class="home-topbar">
-        <!-- Segure 1.5s aqui para abrir o painel secreto -->
-        <div id="holdTrigger" class="avatar-trigger" title="Segure para editar saldo ou simular transferência">M</div>
+        <!-- Clique para trocar foto; segure 1.5s para abrir painel de notificacao -->
+        <div id="holdTrigger" class="avatar-trigger" title="Toque para foto ou segure para notificação">M</div>
 
         <div class="search-pill">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -972,7 +885,8 @@
         </div>
 
         <div class="balance-row">
-          <div id="balanceDisplay" class="balance-value">R$ 0,00</div>
+          <!-- Clique direto no valor para editar o saldo -->
+          <div id="balanceDisplay" class="balance-value" title="Toque para alterar o valor">R$ 792.609,00</div>
           <button id="eyeToggle" class="eye-btn" type="button" aria-label="Ocultar saldo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -984,7 +898,6 @@
         <div class="cdi-sub">Pode render 102% do CDI</div>
 
         <div class="card-actions">
-          <button class="card-act-btn" type="button" onclick="openPanel()">Trazer saldo</button>
           <button class="card-act-btn" type="button" onclick="openPanel()">Guardar</button>
         </div>
       </div>
@@ -1116,7 +1029,7 @@
     </nav>
   </section>
 
-  <!-- ============== TELA 2: ÁREA PIX ============== -->
+  <!-- ============== TELA 2: AREA PIX ============== -->
   <section id="pixScreen" class="screen pix-screen">
     <div class="pix-header">
       <div class="pix-topbar">
@@ -1243,12 +1156,38 @@
     </div>
   </section>
 
-  <!-- ============== PAINEL SECRETO ============== -->
+  <!-- ============== MODAL EDITAR SALDO (1 CLIQUE) ============== -->
+  <div id="balanceModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 class="modal-title">Alterar saldo</h3>
+        <button class="modal-close" type="button" onclick="closeBalanceModal()">X</button>
+      </div>
+
+      <div class="field">
+        <label class="label" for="quickBalanceInput">Novo valor (R$)</label>
+        <input id="quickBalanceInput" class="input" type="number" step="0.01" inputmode="decimal" />
+      </div>
+
+      <button class="btn-main" type="button" onclick="saveQuickBalance()">Salvar valor</button>
+      <button class="btn-sec" type="button" onclick="closeBalanceModal()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- ============== PAINEL SECRETO (FOTO + NOTIFICACAO) ============== -->
   <div id="secretPanel" class="modal-bg">
     <div class="modal-box">
       <div class="modal-top">
         <h3 class="modal-title">Controle da conta</h3>
         <button class="modal-close" type="button" onclick="closePanel()">X</button>
+      </div>
+
+      <div class="field">
+        <label class="label">Foto de perfil</label>
+        <div class="row-2">
+          <button class="btn-main" style="margin-top:0;" type="button" onclick="pickPhoto()">Escolher foto</button>
+          <button class="btn-sec" style="margin-top:0;" type="button" onclick="clearPhoto()">Remover foto</button>
+        </div>
       </div>
 
       <div class="replay-box">
@@ -1257,14 +1196,6 @@
         </div>
         <button class="replay-btn" type="button" onclick="replayLastNotification()">Rever aviso</button>
       </div>
-
-      <div class="field">
-        <label class="label" for="manualBalanceInput">Alterar saldo atual manualmente (R$)</label>
-        <input id="manualBalanceInput" class="input" type="number" step="0.01" value="0.00" />
-        <button class="btn-sec" type="button" onclick="applyManualBalance()">Salvar novo saldo</button>
-      </div>
-
-      <hr style="border:none;border-top:1px solid #ECECEF;margin:14px 0;" />
 
       <div class="field">
         <label class="label" for="senderInput">Quem enviou o Pix</label>
@@ -1303,13 +1234,15 @@
       balance: 'picpay_exact_balance',
       hidden: 'picpay_exact_hidden',
       txs: 'picpay_exact_txs',
-      lastNotif: 'picpay_exact_last'
+      lastNotif: 'picpay_exact_last',
+      photo: 'picpay_exact_photo'
     };
 
-    let balance = 0.00;
+    let balance = 792609.00;
     let hidden = false;
     let txs = [];
     let lastNotif = { sender: 'Lucas Almeida', amount: 150.00, time: 'Agora' };
+    let photoData = '';
     let bannerTimer = null;
 
     function brl(val) {
@@ -1321,6 +1254,11 @@
       localStorage.setItem(KEYS.hidden, String(hidden));
       localStorage.setItem(KEYS.txs, JSON.stringify(txs));
       localStorage.setItem(KEYS.lastNotif, JSON.stringify(lastNotif));
+      if (photoData) {
+        localStorage.setItem(KEYS.photo, photoData);
+      } else {
+        localStorage.removeItem(KEYS.photo);
+      }
     }
 
     function load() {
@@ -1328,9 +1266,12 @@
       const h = localStorage.getItem(KEYS.hidden);
       const t = localStorage.getItem(KEYS.txs);
       const ln = localStorage.getItem(KEYS.lastNotif);
+      const ph = localStorage.getItem(KEYS.photo);
 
-      balance = b !== null && !Number.isNaN(parseFloat(b)) ? parseFloat(b) : 0.00;
+      balance = b !== null && !Number.isNaN(parseFloat(b)) ? parseFloat(b) : 792609.00;
       hidden = h === 'true';
+      photoData = ph || '';
+
       if (t) {
         try { txs = JSON.parse(t) || []; } catch (_) {}
       }
@@ -1342,11 +1283,20 @@
       }
     }
 
+    function renderAvatar() {
+      const el = document.getElementById('holdTrigger');
+      if (photoData) {
+        el.innerHTML = `<img src="${photoData}" alt="Foto de perfil" />`;
+      } else {
+        el.textContent = 'M';
+      }
+    }
+
     function render() {
       document.getElementById('balanceDisplay').textContent = hidden ? 'R$ •••••' : brl(balance);
-      document.getElementById('manualBalanceInput').value = balance.toFixed(2);
       document.getElementById('lastNotifSummary').innerHTML =
         `Última: <strong>${lastNotif.sender}</strong> &bull; <strong>${brl(lastNotif.amount)}</strong>`;
+      renderAvatar();
     }
 
     function showScreen(id) {
@@ -1376,6 +1326,26 @@
       showBanner(lastNotif.sender, lastNotif.amount, 'Agora');
     }
 
+    function openBalanceModal() {
+      document.getElementById('quickBalanceInput').value = balance.toFixed(2);
+      document.getElementById('balanceModal').classList.add('open');
+      setTimeout(() => document.getElementById('quickBalanceInput').focus(), 80);
+    }
+
+    function closeBalanceModal() {
+      document.getElementById('balanceModal').classList.remove('open');
+    }
+
+    function saveQuickBalance() {
+      const val = parseFloat(document.getElementById('quickBalanceInput').value);
+      if (Number.isNaN(val)) return;
+      balance = Number(val.toFixed(2));
+      hidden = false;
+      save();
+      render();
+      closeBalanceModal();
+    }
+
     function openPanel() {
       render();
       document.getElementById('secretPanel').classList.add('open');
@@ -1383,6 +1353,16 @@
 
     function closePanel() {
       document.getElementById('secretPanel').classList.remove('open');
+    }
+
+    function pickPhoto() {
+      document.getElementById('photoInput').click();
+    }
+
+    function clearPhoto() {
+      photoData = '';
+      save();
+      renderAvatar();
     }
 
     function openExtrato() {
@@ -1408,15 +1388,6 @@
 
     function closeExtrato() {
       document.getElementById('extratoModal').classList.remove('open');
-    }
-
-    function applyManualBalance() {
-      const val = parseFloat(document.getElementById('manualBalanceInput').value);
-      if (Number.isNaN(val)) return;
-      balance = Number(val.toFixed(2));
-      save();
-      render();
-      closePanel();
     }
 
     function triggerTransfer() {
@@ -1449,24 +1420,62 @@
       closePanel();
     }
 
-    // Segurar 1.5s no avatar ou no saldo para abrir o painel secreto
+    // Clique no saldo abre edicao rapida
+    document.getElementById('balanceDisplay').addEventListener('click', openBalanceModal);
+
+    // Avatar: toque curto escolhe foto; segurar 1.5s abre painel de notificacao
+    const holdEl = document.getElementById('holdTrigger');
     let holdTimer = null;
+    let longPressFired = false;
+
     function startHold() {
+      longPressFired = false;
       clearTimeout(holdTimer);
-      holdTimer = setTimeout(openPanel, 1500);
+      holdTimer = setTimeout(() => {
+        longPressFired = true;
+        openPanel();
+      }, 1500);
     }
-    function stopHold() {
+
+    function cancelHold() {
       clearTimeout(holdTimer);
     }
 
-    ['holdTrigger', 'balanceDisplay'].forEach((id) => {
-      const el = document.getElementById(id);
-      el.addEventListener('touchstart', startHold, { passive: true });
-      el.addEventListener('touchend', stopHold);
-      el.addEventListener('touchcancel', stopHold);
-      el.addEventListener('mousedown', startHold);
-      el.addEventListener('mouseup', stopHold);
-      el.addEventListener('mouseleave', stopHold);
+    holdEl.addEventListener('touchstart', startHold, { passive: true });
+    holdEl.addEventListener('touchend', cancelHold);
+    holdEl.addEventListener('touchcancel', cancelHold);
+    holdEl.addEventListener('mousedown', startHold);
+    holdEl.addEventListener('mouseup', cancelHold);
+    holdEl.addEventListener('mouseleave', cancelHold);
+
+    holdEl.addEventListener('click', () => {
+      if (!longPressFired) pickPhoto();
+    });
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 240;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          photoData = canvas.toDataURL('image/jpeg', 0.82);
+          save();
+          renderAvatar();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
     });
 
     document.getElementById('eyeToggle').addEventListener('click', () => {
