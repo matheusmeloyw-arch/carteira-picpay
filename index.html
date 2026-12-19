@@ -41,12 +41,9 @@
       overflow-x: hidden;
     }
 
-    svg {
-      display: block;
-      flex-shrink: 0;
-    }
+    svg { display: block; flex-shrink: 0; }
 
-    /* Banner de notificacao no topo (safe-area iOS) */
+    /* Banner de notificacao no topo (com app aberto) */
     .notif-banner {
       position: fixed;
       top: calc(var(--safe-top) + 8px);
@@ -71,10 +68,7 @@
       cursor: pointer;
     }
 
-    .notif-banner.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
+    .notif-banner.show { transform: translate(-50%, 0); opacity: 1; }
 
     .notif-icon {
       width: 42px;
@@ -99,13 +93,7 @@
       font-size: 11px;
     }
 
-    .notif-tag {
-      color: #6EF7B0;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
+    .notif-tag { color: #6EF7B0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .notif-time { color: #A6A6B2; }
 
     .notif-sender {
@@ -117,13 +105,60 @@
       text-overflow: ellipsis;
     }
 
-    .notif-text {
-      font-size: 12.5px;
-      color: #E2E2E8;
-      margin-top: 2px;
+    .notif-text { font-size: 12.5px; color: #E2E2E8; margin-top: 2px; }
+    .notif-val { color: #4BF09A; font-weight: 700; }
+
+    /* Tela de bloqueio simulada (visual iOS) */
+    .lockscreen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, #1c3a32 0%, #0d1614 48%, #050708 100%);
+      color: #FFFFFF;
+      z-index: 20000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(var(--safe-top) + 46px) 18px calc(var(--safe-bottom) + 28px);
+      cursor: pointer;
     }
 
-    .notif-val { color: #4BF09A; font-weight: 700; }
+    .lockscreen.open { display: flex; }
+
+    .lock-date {
+      font-size: 17px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .lock-clock {
+      font-size: 82px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 42px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(34, 34, 38, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .lock-hint {
+      margin-top: auto;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.55);
+    }
 
     .screen { display: none; min-height: 100vh; }
     .screen.active { display: block; }
@@ -137,11 +172,7 @@
       border-bottom-right-radius: 26px;
     }
 
-    .home-topbar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .home-topbar { display: flex; align-items: center; gap: 10px; }
 
     .avatar-trigger {
       width: 40px;
@@ -160,12 +191,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.35);
     }
 
-    .avatar-trigger img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-trigger img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .search-pill {
       flex: 1;
@@ -208,12 +234,7 @@
       border: 1.5px solid var(--pic-green);
     }
 
-    .bank-pills {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .bank-pills { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
 
     .pill-picpay {
       background: #FFFFFF;
@@ -320,25 +341,9 @@
       text-underline-offset: 4px;
     }
 
-    .eye-btn {
-      background: transparent;
-      border: none;
-      color: #FFFFFF;
-      padding: 4px;
-      cursor: pointer;
-    }
-
-    .cdi-sub {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.9);
-      margin-top: 4px;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr;
-      margin-top: 18px;
-    }
+    .eye-btn { background: transparent; border: none; color: #FFFFFF; padding: 4px; cursor: pointer; }
+    .cdi-sub { font-size: 13.5px; color: rgba(255, 255, 255, 0.9); margin-top: 4px; }
+    .card-actions { display: grid; grid-template-columns: 1fr; margin-top: 18px; }
 
     .card-act-btn {
       width: 100%;
@@ -352,21 +357,8 @@
       cursor: pointer;
     }
 
-    .dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 14px;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-    }
-
+    .dots { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
     .dot.active { width: 8px; height: 8px; background: #FFFFFF; }
 
     .home-body {
@@ -375,18 +367,8 @@
       min-height: 55vh;
     }
 
-    .section-title {
-      font-size: 18.5px;
-      font-weight: 700;
-      margin: 0 0 14px;
-      color: var(--ink);
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
+    .section-title { font-size: 18.5px; font-weight: 700; margin: 0 0 14px; color: var(--ink); }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 
     .quick-item {
       display: flex;
@@ -409,14 +391,7 @@
     }
 
     .quick-box.green { background: var(--pic-green-icon); color: #FFFFFF; }
-
-    .quick-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink);
-      text-align: center;
-      line-height: 1.25;
-    }
+    .quick-label { font-size: 12.5px; font-weight: 500; color: var(--ink); text-align: center; line-height: 1.25; }
 
     .cards-head {
       display: flex;
@@ -438,13 +413,7 @@
     .mc-circles { display: flex; align-items: center; margin-bottom: 24px; }
     .mc-c1 { width: 18px; height: 18px; border-radius: 50%; background: #EB001B; }
     .mc-c2 { width: 18px; height: 18px; border-radius: 50%; background: #F79E1B; margin-left: -6px; opacity: 0.92; }
-
-    .cards-banner-text {
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 1.28;
-      max-width: 82%;
-    }
+    .cards-banner-text { font-size: 20px; font-weight: 600; line-height: 1.28; max-width: 82%; }
 
     .floating-pay {
       position: fixed;
@@ -504,10 +473,7 @@
     }
 
     /* ============== TELA 2: AREA PIX ============== */
-    .pix-screen {
-      background: var(--pic-bg);
-      padding-bottom: calc(var(--safe-bottom) + 28px);
-    }
+    .pix-screen { background: var(--pic-bg); padding-bottom: calc(var(--safe-bottom) + 28px); }
 
     .pix-header {
       background: #FFFFFF;
@@ -516,12 +482,7 @@
       border-bottom-right-radius: 22px;
     }
 
-    .pix-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
+    .pix-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 
     .pix-icon-btn {
       width: 36px;
@@ -537,14 +498,7 @@
     }
 
     .pix-title { font-size: 27px; font-weight: 700; margin: 0; color: var(--ink); }
-
-    .pix-card {
-      margin: 12px 0;
-      background: #FFFFFF;
-      border-radius: 22px;
-      padding: 18px;
-    }
-
+    .pix-card { margin: 12px 0; background: #FFFFFF; border-radius: 22px; padding: 18px; }
     .pix-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
     .pix-action {
@@ -580,21 +534,8 @@
       letter-spacing: 0.02em;
     }
 
-    .pix-action-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink);
-      text-align: center;
-      line-height: 1.25;
-    }
-
-    .pix-cards-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
+    .pix-action-label { font-size: 12.5px; font-weight: 500; color: var(--ink); text-align: center; line-height: 1.25; }
+    .pix-cards-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .pix-sub-title { font-size: 17.5px; font-weight: 700; margin: 0; }
 
     .gear-circle {
@@ -608,7 +549,6 @@
     }
 
     .pix-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
-
     .dashed-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
 
     .dashed-box {
@@ -627,14 +567,7 @@
     }
 
     .contacts-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
-
-    .contact-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      cursor: pointer;
-    }
+    .contact-item { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
 
     .contact-avatar {
       width: 60px;
@@ -650,13 +583,7 @@
       margin-bottom: 8px;
     }
 
-    .contact-name, .contact-bank {
-      width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .contact-name, .contact-bank { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .contact-name { font-size: 12.5px; font-weight: 500; color: var(--ink); }
     .contact-bank { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
@@ -694,17 +621,11 @@
       border-radius: 22px;
       padding: 20px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
     }
 
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
 
     .modal-close {
@@ -741,14 +662,7 @@
     }
 
     .field { margin-bottom: 12px; }
-
-    .label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    .label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
 
     .input {
       width: 100%;
@@ -776,6 +690,19 @@
       margin-top: 6px;
     }
 
+    .btn-dark {
+      width: 100%;
+      border: none;
+      background: #141517;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
     .btn-sec {
       width: 100%;
       border: none;
@@ -793,20 +720,48 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--line);
+      cursor: pointer;
     }
 
     .tx-name { font-size: 14px; font-weight: 700; }
     .tx-sub { font-size: 12px; color: var(--muted); }
     .tx-val { font-size: 14px; font-weight: 700; color: #00A868; }
+    .tx-val.out { color: #111111; }
+
+    /* Comprovante */
+    .receipt-head {
+      text-align: center;
+      padding: 8px 0 14px;
+      border-bottom: 1px dashed #D8D8DF;
+    }
+
+    .receipt-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #E8F8F0;
+      color: #0F9D6F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+
+    .receipt-value { font-size: 28px; font-weight: 800; margin: 6px 0 4px; color: var(--ink); }
+    .receipt-date { font-size: 12.5px; color: var(--muted); }
+
+    .receipt-rows { padding: 12px 0; border-bottom: 1px dashed #D8D8DF; }
+    .receipt-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 13.5px; }
+    .receipt-k { color: var(--muted); }
+    .receipt-v { font-weight: 700; text-align: right; color: var(--ink); word-break: break-word; }
   </style>
 </head>
 <body>
-  <!-- Input oculto para trocar a foto do avatar -->
   <input id="photoInput" type="file" accept="image/*" style="display:none;" />
 
-  <!-- Banner de notificacao -->
+  <!-- Banner de notificacao (app aberto) -->
   <div id="notifBanner" class="notif-banner" role="alert">
     <div class="notif-icon">P</div>
     <div class="notif-body">
@@ -821,12 +776,33 @@
     </div>
   </div>
 
+  <!-- Tela de bloqueio simulada (visual iPhone) -->
+  <div id="lockScreen" class="lockscreen" onclick="closeLockScreen()">
+    <div id="lockDate" class="lock-date">Sexta-feira, 18 de dezembro</div>
+    <div id="lockClock" class="lock-clock">21:54</div>
+
+    <div class="lock-card">
+      <div class="notif-icon">P</div>
+      <div class="notif-body">
+        <div class="notif-top">
+          <span style="color:#E5E5EA;font-weight:700;">PicPay</span>
+          <span class="notif-time">agora</span>
+        </div>
+        <div id="lockSender" class="notif-sender">Lucas Almeida</div>
+        <div class="notif-text">
+          Você recebeu um Pix de <span id="lockAmount" class="notif-val">R$ 150,00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lock-hint">Toque em qualquer lugar para voltar</div>
+  </div>
+
   <!-- ============== TELA 1: INICIO ============== -->
   <section id="homeScreen" class="screen active">
     <header class="home-hero">
       <div class="home-topbar">
-        <!-- Clique para trocar foto; segure 1.5s para abrir painel de notificacao -->
-        <div id="holdTrigger" class="avatar-trigger" title="Toque para foto ou segure para notificação">M</div>
+        <div id="holdTrigger" class="avatar-trigger" title="Toque para foto ou segure para opções">M</div>
 
         <div class="search-pill">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -853,10 +829,7 @@
       </div>
 
       <div class="bank-pills">
-        <div class="pill-picpay">
-          <span class="pic-dot">P</span>
-          <span>PicPay</span>
-        </div>
+        <div class="pill-picpay"><span class="pic-dot">P</span><span>PicPay</span></div>
         <div class="pill-add">
           <div class="mini-banks">
             <span class="mini-bank mb-nu">nu</span>
@@ -885,7 +858,6 @@
         </div>
 
         <div class="balance-row">
-          <!-- Clique direto no valor para editar o saldo -->
           <div id="balanceDisplay" class="balance-value" title="Toque para alterar o valor">R$ 792.609,00</div>
           <button id="eyeToggle" class="eye-btn" type="button" aria-label="Ocultar saldo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -898,14 +870,11 @@
         <div class="cdi-sub">Pode render 102% do CDI</div>
 
         <div class="card-actions">
-          <button class="card-act-btn" type="button" onclick="openPanel()">Guardar</button>
+          <button class="card-act-btn" type="button" onclick="openSendModal()">Transferir via Pix</button>
         </div>
       </div>
 
-      <div class="dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-      </div>
+      <div class="dots"><span class="dot active"></span><span class="dot"></span></div>
     </header>
 
     <main class="home-body">
@@ -923,7 +892,7 @@
           <span class="quick-label">Pix</span>
         </div>
 
-        <div class="quick-item" onclick="openPanel()">
+        <div class="quick-item" onclick="openSendModal()">
           <div class="quick-box">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="4" y1="6" x2="4" y2="18"></line>
@@ -967,17 +936,12 @@
       </div>
 
       <div class="cards-banner">
-        <div class="mc-circles">
-          <span class="mc-c1"></span>
-          <span class="mc-c2"></span>
-        </div>
-        <div class="cards-banner-text">
-          Encontre tudo sobre o seu<br>PicPay Card aqui.
-        </div>
+        <div class="mc-circles"><span class="mc-c1"></span><span class="mc-c2"></span></div>
+        <div class="cards-banner-text">Encontre tudo sobre o seu<br>PicPay Card aqui.</div>
       </div>
     </main>
 
-    <button class="floating-pay" type="button" onclick="showScreen('pixScreen')">
+    <button class="floating-pay" type="button" onclick="openSendModal()">
       <span>Pagar</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="7" height="7"></rect>
@@ -1054,7 +1018,7 @@
 
     <div class="pix-card">
       <div class="pix-actions">
-        <div class="pix-action" onclick="openPanel()">
+        <div class="pix-action" onclick="openSendModal()">
           <div class="pix-tile green">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -1065,7 +1029,7 @@
           <span class="pix-action-label">Transferir</span>
         </div>
 
-        <div class="pix-action" onclick="openPanel()">
+        <div class="pix-action" onclick="openSendModal()">
           <div class="pix-tile">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7"></rect>
@@ -1087,7 +1051,7 @@
           <span class="pix-action-label">Receber</span>
         </div>
 
-        <div class="pix-action" onclick="openPanel()">
+        <div class="pix-action" onclick="openSendModal()">
           <div class="pix-tile">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="11" height="11" rx="2"></rect>
@@ -1130,31 +1094,112 @@
       <h2 class="pix-sub-title">Meus contatos</h2>
 
       <div class="contacts-row">
-        <div class="contact-item" onclick="quickSelectSender('Shoraya Rej...')">
+        <div class="contact-item" onclick="quickSendTo('Shoraya Rej...', 'PicPay')">
           <div class="contact-avatar">SR</div>
           <div class="contact-name">Shoraya Rej...</div>
           <div class="contact-bank">PicPay</div>
         </div>
-        <div class="contact-item" onclick="quickSelectSender('Laisa Marques')">
+        <div class="contact-item" onclick="quickSendTo('Laisa Marques', 'Banco Inter')">
           <div class="contact-avatar">LM</div>
           <div class="contact-name">Laisa Marqu...</div>
           <div class="contact-bank">Banco Inter</div>
         </div>
-        <div class="contact-item" onclick="quickSelectSender('Miguel Gonzalez')">
+        <div class="contact-item" onclick="quickSendTo('Miguel Gonzalez', 'Banco Inter')">
           <div class="contact-avatar">MG</div>
           <div class="contact-name">Miguel Gonz...</div>
           <div class="contact-bank">Banco Inter</div>
         </div>
-        <div class="contact-item" onclick="quickSelectSender('Joao Matheus')">
+        <div class="contact-item" onclick="quickSendTo('Joao Matheus', 'Banco do Brasil')">
           <div class="contact-avatar">JM</div>
           <div class="contact-name">Joao Mathe...</div>
           <div class="contact-bank">Bco Do Bras...</div>
         </div>
       </div>
 
-      <button class="btn-all-contacts" type="button" onclick="openPanel()">Ver todos os contatos</button>
+      <button class="btn-all-contacts" type="button" onclick="openSendModal()">Fazer nova transferência</button>
     </div>
   </section>
+
+  <!-- ============== MODAL ENVIAR TRANSFERENCIA (GERA COMPROVANTE) ============== -->
+  <div id="sendModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 class="modal-title">Transferir via Pix</h3>
+        <button class="modal-close" type="button" onclick="closeSendModal()">X</button>
+      </div>
+
+      <div class="field">
+        <label class="label" for="sendName">Nome de quem vai receber</label>
+        <input id="sendName" class="input" type="text" placeholder="Ex.: Maria Oliveira" />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label class="label" for="sendBank">Banco</label>
+          <input id="sendBank" class="input" type="text" value="Nubank" />
+        </div>
+        <div class="field">
+          <label class="label" for="sendAmount">Valor (R$)</label>
+          <input id="sendAmount" class="input" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="100.00" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="sendKey">Chave Pix (opcional)</label>
+        <input id="sendKey" class="input" type="text" placeholder="CPF, e-mail ou telefone" />
+      </div>
+
+      <button class="btn-main" type="button" onclick="confirmSendTransfer()">Confirmar e gerar comprovante</button>
+      <button class="btn-sec" type="button" onclick="closeSendModal()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- ============== MODAL COMPROVANTE ============== -->
+  <div id="receiptModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 class="modal-title">Comprovante Pix</h3>
+        <button class="modal-close" type="button" onclick="closeReceipt()">X</button>
+      </div>
+
+      <div class="receipt-head">
+        <div class="receipt-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div id="receiptTypeLabel" style="font-size:14px;font-weight:700;color:#0F9D6F;">Transferência realizada</div>
+        <div id="receiptValue" class="receipt-value">R$ 0,00</div>
+        <div id="receiptDate" class="receipt-date">--/--/---- às --:--</div>
+      </div>
+
+      <div class="receipt-rows">
+        <div class="receipt-row">
+          <span class="receipt-k">Para</span>
+          <span id="receiptTo" class="receipt-v">-</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-k">Instituição</span>
+          <span id="receiptBank" class="receipt-v">-</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-k">Chave Pix</span>
+          <span id="receiptKey" class="receipt-v">-</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-k">De</span>
+          <span id="receiptFrom" class="receipt-v">Matheus</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-k">ID da transação</span>
+          <span id="receiptId" class="receipt-v" style="font-size:12px;">-</span>
+        </div>
+      </div>
+
+      <button class="btn-main" type="button" onclick="window.print()">Imprimir / Salvar PDF</button>
+      <button class="btn-sec" type="button" onclick="closeReceipt()">Fechar</button>
+    </div>
+  </div>
 
   <!-- ============== MODAL EDITAR SALDO (1 CLIQUE) ============== -->
   <div id="balanceModal" class="modal-bg">
@@ -1174,7 +1219,7 @@
     </div>
   </div>
 
-  <!-- ============== PAINEL SECRETO (FOTO + NOTIFICACAO) ============== -->
+  <!-- ============== PAINEL SECRETO ============== -->
   <div id="secretPanel" class="modal-bg">
     <div class="modal-box">
       <div class="modal-top">
@@ -1214,6 +1259,7 @@
       </div>
 
       <button class="btn-main" type="button" onclick="triggerTransfer()">Receber transferência com notificação</button>
+      <button class="btn-dark" type="button" onclick="openLockScreenPreview()">Simular tela de bloqueio (iPhone)</button>
       <button class="btn-sec" type="button" onclick="resetAll()">Zerar saldo (R$ 0,00)</button>
     </div>
   </div>
@@ -1249,16 +1295,22 @@
       return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
+    function nowDateText() {
+      const d = new Date();
+      return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function makeTxId() {
+      return 'E' + Date.now() + Math.floor(Math.random() * 9000 + 1000);
+    }
+
     function save() {
       localStorage.setItem(KEYS.balance, String(balance));
       localStorage.setItem(KEYS.hidden, String(hidden));
       localStorage.setItem(KEYS.txs, JSON.stringify(txs));
       localStorage.setItem(KEYS.lastNotif, JSON.stringify(lastNotif));
-      if (photoData) {
-        localStorage.setItem(KEYS.photo, photoData);
-      } else {
-        localStorage.removeItem(KEYS.photo);
-      }
+      if (photoData) localStorage.setItem(KEYS.photo, photoData);
+      else localStorage.removeItem(KEYS.photo);
     }
 
     function load() {
@@ -1285,11 +1337,8 @@
 
     function renderAvatar() {
       const el = document.getElementById('holdTrigger');
-      if (photoData) {
-        el.innerHTML = `<img src="${photoData}" alt="Foto de perfil" />`;
-      } else {
-        el.textContent = 'M';
-      }
+      if (photoData) el.innerHTML = `<img src="${photoData}" alt="Foto de perfil" />`;
+      else el.textContent = 'M';
     }
 
     function render() {
@@ -1309,7 +1358,6 @@
       document.getElementById('notifSender').textContent = sender;
       document.getElementById('notifAmount').textContent = brl(amount);
       document.getElementById('notifTime').textContent = timeLabel;
-
       if (navigator.vibrate) navigator.vibrate([70, 35, 70]);
 
       const el = document.getElementById('notifBanner');
@@ -1324,6 +1372,82 @@
     function replayLastNotification() {
       closePanel();
       showBanner(lastNotif.sender, lastNotif.amount, 'Agora');
+    }
+
+    function openLockScreenPreview() {
+      const sender = document.getElementById('senderInput').value.trim() || lastNotif.sender;
+      const amount = parseFloat(document.getElementById('amountInput').value) || lastNotif.amount;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+      document.getElementById('lockDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      document.getElementById('lockClock').textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('lockSender').textContent = sender;
+      document.getElementById('lockAmount').textContent = brl(amount);
+
+      closePanel();
+      document.getElementById('lockScreen').classList.add('open');
+    }
+
+    function closeLockScreen() {
+      document.getElementById('lockScreen').classList.remove('open');
+    }
+
+    function openSendModal() {
+      document.getElementById('sendModal').classList.add('open');
+    }
+
+    function closeSendModal() {
+      document.getElementById('sendModal').classList.remove('open');
+    }
+
+    function quickSendTo(name, bank) {
+      document.getElementById('sendName').value = name;
+      document.getElementById('sendBank').value = bank;
+      openSendModal();
+    }
+
+    function confirmSendTransfer() {
+      const name = document.getElementById('sendName').value.trim() || 'Contato Pix';
+      const bank = document.getElementById('sendBank').value.trim() || 'Instituição';
+      const key = document.getElementById('sendKey').value.trim() || 'Não informada';
+      const amount = parseFloat(document.getElementById('sendAmount').value);
+      if (Number.isNaN(amount) || amount <= 0) return;
+
+      const tx = {
+        id: makeTxId(),
+        dir: 'out',
+        name,
+        bank,
+        key,
+        amount,
+        date: nowDateText(),
+        time: 'Agora'
+      };
+
+      balance = Number((balance - amount).toFixed(2));
+      txs.unshift(tx);
+      save();
+      render();
+      closeSendModal();
+      openReceipt(tx);
+    }
+
+    function openReceipt(tx) {
+      const isOut = tx.dir === 'out';
+      document.getElementById('receiptTypeLabel').textContent = isOut ? 'Transferência enviada' : 'Transferência recebida';
+      document.getElementById('receiptValue').textContent = brl(tx.amount);
+      document.getElementById('receiptDate').textContent = tx.date || tx.time || 'Agora';
+      document.getElementById('receiptTo').textContent = isOut ? tx.name : 'Matheus';
+      document.getElementById('receiptBank').textContent = tx.bank || 'PicPay';
+      document.getElementById('receiptKey').textContent = tx.key || 'Não informada';
+      document.getElementById('receiptFrom').textContent = isOut ? 'Matheus' : tx.name;
+      document.getElementById('receiptId').textContent = tx.id || makeTxId();
+      document.getElementById('receiptModal').classList.add('open');
+    }
+
+    function closeReceipt() {
+      document.getElementById('receiptModal').classList.remove('open');
     }
 
     function openBalanceModal() {
@@ -1355,9 +1479,7 @@
       document.getElementById('secretPanel').classList.remove('open');
     }
 
-    function pickPhoto() {
-      document.getElementById('photoInput').click();
-    }
+    function pickPhoto() { document.getElementById('photoInput').click(); }
 
     function clearPhoto() {
       photoData = '';
@@ -1370,25 +1492,26 @@
       if (!txs.length) {
         list.innerHTML = '<p style="color:#6C6C75;font-size:14px;">Nenhuma movimentação ainda.</p>';
       } else {
-        list.innerHTML = txs.map((item) => `
-          <div class="tx-row">
-            <div>
-              <div class="tx-name">Transferência recebida</div>
-              <div class="tx-sub">${item.name} &bull; Pix</div>
+        list.innerHTML = txs.map((item, idx) => {
+          const isOut = item.dir === 'out';
+          return `
+            <div class="tx-row" onclick="openReceipt(txs[${idx}])">
+              <div>
+                <div class="tx-name">${isOut ? 'Transferência enviada' : 'Transferência recebida'}</div>
+                <div class="tx-sub">${item.name} &bull; Pix</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="tx-val ${isOut ? 'out' : ''}">${isOut ? '-' : '+'} ${brl(item.amount)}</div>
+                <div class="tx-sub">${item.time || 'Agora'}</div>
+              </div>
             </div>
-            <div style="text-align:right;">
-              <div class="tx-val">+ ${brl(item.amount)}</div>
-              <div class="tx-sub">${item.time}</div>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
       document.getElementById('extratoModal').classList.add('open');
     }
 
-    function closeExtrato() {
-      document.getElementById('extratoModal').classList.remove('open');
-    }
+    function closeExtrato() { document.getElementById('extratoModal').classList.remove('open'); }
 
     function triggerTransfer() {
       const sender = document.getElementById('senderInput').value.trim() || 'Lucas Almeida';
@@ -1399,17 +1522,21 @@
       closePanel();
       setTimeout(() => {
         balance = Number((balance + amount).toFixed(2));
-        txs.unshift({ name: sender, amount, time: 'Agora' });
+        txs.unshift({
+          id: makeTxId(),
+          dir: 'in',
+          name: sender,
+          bank: 'PicPay',
+          key: 'Não informada',
+          amount,
+          date: nowDateText(),
+          time: 'Agora'
+        });
         lastNotif = { sender, amount, time: 'Agora' };
         save();
         render();
         showBanner(sender, amount, 'Agora');
       }, delaySec * 1000);
-    }
-
-    function quickSelectSender(name) {
-      document.getElementById('senderInput').value = name;
-      openPanel();
     }
 
     function resetAll() {
@@ -1420,10 +1547,8 @@
       closePanel();
     }
 
-    // Clique no saldo abre edicao rapida
     document.getElementById('balanceDisplay').addEventListener('click', openBalanceModal);
 
-    // Avatar: toque curto escolhe foto; segurar 1.5s abre painel de notificacao
     const holdEl = document.getElementById('holdTrigger');
     let holdTimer = null;
     let longPressFired = false;
@@ -1437,9 +1562,7 @@
       }, 1500);
     }
 
-    function cancelHold() {
-      clearTimeout(holdTimer);
-    }
+    function cancelHold() { clearTimeout(holdTimer); }
 
     holdEl.addEventListener('touchstart', startHold, { passive: true });
     holdEl.addEventListener('touchend', cancelHold);
