@@ -3,91 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F9D6F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PicPay" />
-  <meta name="theme-color" content="#11C76F" />
-  <title>Olá, Matheus • Carteira</title>
-  <!-- Web App Manifest embutido para suporte PWA e Notificações no iOS 16.4+ -->
-  <link rel="manifest" id="pwaManifestLink" />
+  <title>PicPay</title>
   <style>
     :root {
-      --picpay-green: #11C76F;
-      --picpay-green-dark: #0DA35A;
-      --picpay-green-soft: #E8F9F0;
-      --picpay-green-border: #BCEFD5;
-      --bg-outer: #0B1410;
-      --bg-app: #FFFFFF;
-      --bg-surface: #F4F6F5;
-      --text-primary: #111815;
-      --text-secondary: #5E6B64;
-      --border-soft: #E6ECE9;
-      --danger: #D92D20;
-      --danger-soft: #FEF3F2;
+      --pic-green: #119E71;
+      --pic-green-card: #228B6B;
+      --pic-green-btn: #4BA388;
+      --pic-green-icon: #169B71;
+      --pic-bg: #F6F6F7;
+      --surface: #FFFFFF;
+      --tile-gray: #EFEFF1;
+      --ink: #111111;
+      --muted: #6C6C75;
+      --line: #E8E8EC;
+      --badge-red: #E53935;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     html, body {
-      min-height: 100dvh;
-      background-color: var(--bg-outer);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
+      margin: 0;
+      padding: 0;
+      background: var(--pic-bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100%;
       overflow-x: hidden;
     }
 
-    .app-frame {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100dvh;
-      background-color: var(--bg-app);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    svg {
+      display: block;
+      flex-shrink: 0;
     }
 
-    /* Banner estilo Notificação iOS no topo da tela */
-    .ios-push-banner {
+    /* Banner de notificação no topo (safe-area iOS) */
+    .notif-banner {
       position: fixed;
-      top: calc(10px + env(safe-area-inset-top));
+      top: calc(var(--safe-top) + 8px);
       left: 50%;
-      transform: translateX(-50%) translateY(-140%);
+      transform: translate(-50%, -170%);
       width: calc(100% - 24px);
-      max-width: 406px;
-      background: rgba(250, 252, 251, 0.94);
+      max-width: 430px;
+      background: rgba(24, 24, 28, 0.96);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(17, 24, 21, 0.08);
+      color: #FFFFFF;
       border-radius: 20px;
-      padding: 12px 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      padding: 13px 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.30);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 9999;
       display: flex;
       align-items: center;
       gap: 12px;
-      z-index: 120;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
       cursor: pointer;
     }
 
-    .ios-push-banner.visible {
-      transform: translateX(-50%) translateY(0);
+    .notif-banner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
     }
 
-    .ios-push-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #11C76F 0%, #0BA85C 100%);
+    .notif-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #11C76F;
       color: #FFFFFF;
       font-weight: 800;
       font-size: 16px;
@@ -97,2639 +90,1394 @@
       flex-shrink: 0;
     }
 
-    .ios-push-content {
+    .notif-body {
       flex: 1;
       min-width: 0;
     }
 
-    .ios-push-top {
+    .notif-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .ios-push-app {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .ios-push-time {
       font-size: 11px;
-      color: var(--text-secondary);
     }
 
-    .ios-push-msg {
-      font-size: 13px;
-      color: #1F2924;
-      line-height: 1.3;
+    .notif-tag {
+      color: #6EF7B0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .notif-time {
+      color: #A6A6B2;
+    }
+
+    .notif-sender {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-text {
+      font-size: 12.5px;
+      color: #E2E2E8;
       margin-top: 2px;
     }
 
-    /* Cabeçalho verde PicPay */
-    .header-picpay {
-      background: linear-gradient(180deg, #11C76F 0%, #0EB564 100%);
-      color: #FFFFFF;
-      padding: calc(16px + env(safe-area-inset-top)) 20px 26px 20px;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .profile-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-    }
-
-    .avatar-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      background-color: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
+    .notif-val {
+      color: #4BF09A;
       font-weight: 700;
+    }
+
+    /* Controle de telas */
+    .screen {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* ============== TELA 1: INÍCIO ============== */
+    .home-hero {
+      background: var(--pic-green);
+      color: #FFFFFF;
+      padding: calc(var(--safe-top) + 12px) 18px 20px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+
+    .home-topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-trigger {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #D8DEE3;
+      color: #1F2937;
+      font-weight: 800;
       font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      flex-shrink: 0;
       cursor: pointer;
     }
 
-    .avatar-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .avatar-btn.has-photo img {
-      display: block;
-    }
-
-    .avatar-btn.has-photo .avatar-initials {
-      display: none;
-    }
-
-    .remove-photo-btn {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      width: 20px;
-      height: 20px;
+    .search-pill {
+      flex: 1;
+      height: 40px;
       border-radius: 999px;
-      border: 1.5px solid var(--picpay-green);
-      background-color: #FFFFFF;
-      color: var(--picpay-green-dark);
-      font-size: 13px;
-      font-weight: 800;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    }
-
-    .avatar-wrap.has-photo .remove-photo-btn {
-      display: flex;
-    }
-
-    .greeting-area {
-      min-width: 0;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: pointer;
-    }
-
-    .greeting-sub {
-      font-size: 12px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .greeting-title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: #FFFFFF;
-      line-height: 1.2;
-      transition: opacity 0.15s ease;
-    }
-
-    .greeting-area.holding .greeting-title {
-      opacity: 0.72;
-    }
-
-    .header-actions {
+      background: rgba(0, 0, 0, 0.16);
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
+      padding: 0 14px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    .icon-circle-btn {
+    .top-badge-btn {
       position: relative;
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
       border: none;
-      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .red-badge {
+      position: absolute;
+      top: -3px;
+      right: -5px;
+      background: var(--badge-red);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.25;
+      border: 1.5px solid var(--pic-green);
+    }
+
+    .bank-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill-picpay {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pic-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #11C76F;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill-add {
+      background: rgba(0, 0, 0, 0.16);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mini-banks {
+      display: flex;
+      align-items: center;
+    }
+
+    .mini-bank {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -6px;
+      border: 1.5px solid var(--pic-green);
+    }
+
+    .mini-bank:first-child { margin-left: 0; }
+    .mb-nu { background: #820AD1; color: #FFFFFF; }
+    .mb-mp { background: #009EE3; color: #FFFFFF; }
+    .mb-it { background: #EC7000; color: #FFFFFF; }
+
+    .account-card {
+      margin-top: 16px;
+      background: var(--pic-green-card);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .account-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .account-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ver-extrato-btn {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .balance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .balance-value {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .eye-btn {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .cdi-sub {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 4px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .card-act-btn {
+      border: none;
+      background: var(--pic-green-btn);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 12px 10px;
+      cursor: pointer;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .dot.active {
+      width: 8px;
+      height: 8px;
+      background: #FFFFFF;
+    }
+
+    /* Corpo branco */
+    .home-body {
+      padding: 22px 18px calc(var(--safe-bottom) + 115px);
+      background: #FFFFFF;
+      min-height: 55vh;
+    }
+
+    .section-title {
+      font-size: 18.5px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .quick-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 78px;
+      border-radius: 16px;
+      background: var(--tile-gray);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-box.green {
+      background: var(--pic-green-icon);
+      color: #FFFFFF;
+    }
+
+    .quick-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .cards-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    .cards-banner {
+      background: #17B284;
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px 18px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mc-circles {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .mc-c1 {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #EB001B;
+    }
+
+    .mc-c2 {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #F79E1B;
+      margin-left: -6px;
+      opacity: 0.92;
+    }
+
+    .cards-banner-text {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.28;
+      max-width: 82%;
+    }
+
+    /* Botão flutuante preto Pagar */
+    .floating-pay {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--safe-bottom) + 76px);
+      background: #0F1011;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      z-index: 40;
+    }
+
+    /* Barra inferior */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--line);
+      padding: 8px 10px calc(var(--safe-bottom) + 6px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-home-pill {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #239675;
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: -16px;
+      box-shadow: 0 4px 12px rgba(35, 150, 117, 0.35);
+    }
+
+    /* ============== TELA 2: ÁREA PIX ============== */
+    .pix-screen {
+      background: var(--pic-bg);
+      padding-bottom: calc(var(--safe-bottom) + 28px);
+    }
+
+    .pix-header {
+      background: #FFFFFF;
+      padding: calc(var(--safe-top) + 12px) 18px 18px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+
+    .pix-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .pix-icon-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
       cursor: pointer;
     }
 
-    .icon-circle-btn:active {
-      background-color: rgba(255, 255, 255, 0.28);
-      transform: scale(0.95);
+    .pix-title {
+      font-size: 27px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
     }
 
-    .notif-dot {
-      position: absolute;
-      top: 9px;
-      right: 10px;
-      width: 8px;
-      height: 8px;
+    .pix-card {
+      margin: 12px 0;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .pix-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .pix-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .pix-tile {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 78px;
+      border-radius: 16px;
+      background: var(--tile-gray);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pix-tile.green {
+      background: var(--pic-green-icon);
+      color: #FFFFFF;
+    }
+
+    .pix-badge-12x {
+      background: #0F1011;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
       border-radius: 999px;
-      background-color: #FFD60A;
-      border: 1.5px solid #11C76F;
-      display: none;
+      margin-top: -2px;
+      letter-spacing: 0.02em;
     }
 
-    .notif-dot.active {
-      display: block;
+    .pix-action-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.25;
     }
 
-    /* Corpo principal */
-    .main-content {
-      flex: 1;
-      padding-bottom: calc(36px + env(safe-area-inset-bottom));
-    }
-
-    /* Cartão de Saldo Clicável */
-    .balance-section {
-      padding: 20px 20px 18px 20px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .balance-header-row {
+    .pix-cards-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 6px;
     }
 
-    .balance-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .yield-badge {
-      font-size: 11px;
+    .pix-sub-title {
+      font-size: 17.5px;
       font-weight: 700;
-      color: var(--picpay-green-dark);
-      background-color: var(--picpay-green-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
+      margin: 0;
     }
 
-    .balance-click-trigger {
-      display: inline-flex;
-      align-items: center;
-      background: transparent;
-      border: none;
-      border-radius: 12px;
-      padding: 4px 8px 4px 0;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .balance-click-trigger:active {
-      background-color: var(--picpay-green-soft);
-    }
-
-    .balance-value {
-      font-size: 31px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .balance-inline-editor {
-      display: none;
-      margin-top: 6px;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .balance-inline-editor.active {
+    .gear-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--tile-gray);
       display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .balance-inline-input {
-      flex: 1;
-      height: 44px;
-      border: 1.5px solid var(--picpay-green);
-      border-radius: 12px;
-      padding: 0 14px;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-      outline: none;
+    .pix-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 16px;
     }
 
-    .balance-save-btn {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: none;
-      background-color: var(--picpay-green);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .balance-cancel-btn {
-      height: 44px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid #D0D7D4;
-      background-color: #FFFFFF;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Carrossel de ações */
-    .actions-section {
-      padding: 18px 0 20px 0;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .actions-carousel {
-      display: flex;
+    .dashed-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
       gap: 12px;
-      padding: 0 20px;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
     }
 
-    .actions-carousel::-webkit-scrollbar {
-      display: none;
-    }
-
-    .action-item {
+    .dashed-box {
+      border: 1.5px dashed #DFDFE4;
+      border-radius: 16px;
+      height: 102px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      min-width: 72px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      scroll-snap-align: start;
-      transition: transform 0.14s ease;
-    }
-
-    .action-item:active {
-      transform: scale(0.95);
-    }
-
-    .action-circle {
-      width: 62px;
-      height: 62px;
-      border-radius: 20px;
-      background-color: var(--picpay-green-soft);
-      color: var(--picpay-green-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .action-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-align: center;
-    }
-
-    /* Banner Pix rápido */
-    .quick-banner {
-      margin: 16px 20px 0 20px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background-color: var(--bg-surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .quick-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .quick-banner-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background-color: #FFFFFF;
-      color: var(--picpay-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    .quick-banner-title {
+      color: var(--muted);
       font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-weight: 500;
+      cursor: pointer;
     }
 
-    .quick-banner-sub {
+    .contacts-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .contact-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--tile-gray);
+      color: #2B2B30;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .contact-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .contact-bank {
       font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 1px;
+      color: var(--muted);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
-    /* Extrato / Atividades */
-    .history-section {
-      padding: 20px 20px 0 20px;
+    .btn-all-contacts {
+      width: 100%;
+      margin-top: 18px;
+      border: none;
+      background: #141517;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 15px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
-    .history-header {
+    /* ============== MODAIS ============== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--tile-gray);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .replay-box {
+      background: #E8F8F0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .replay-btn {
+      border: none;
+      background: var(--pic-green);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field {
       margin-bottom: 12px;
     }
 
-    .history-title {
-      font-size: 16px;
+    .label {
+      display: block;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
-    .restore-btn {
-      background-color: var(--picpay-green-soft);
-      color: var(--picpay-green-dark);
-      border: 1px solid var(--picpay-green-border);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
+    .input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--pic-bg);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-family: inherit;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-main {
+      width: 100%;
+      border: none;
+      background: var(--pic-green);
+      color: #FFFFFF;
       font-weight: 700;
+      font-size: 14.5px;
+      padding: 13px;
+      border-radius: 12px;
       cursor: pointer;
+      margin-top: 6px;
     }
 
-    .history-list {
-      display: flex;
-      flex-direction: column;
+    .btn-sec {
+      width: 100%;
+      border: none;
+      background: var(--tile-gray);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
     }
 
     .tx-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border-soft);
-      cursor: pointer;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .tx-row:last-child {
-      border-bottom: none;
-    }
-
-    .tx-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .tx-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .tx-icon.in {
-      background-color: var(--picpay-green-soft);
-      color: var(--picpay-green-dark);
-    }
-
-    .tx-icon.out {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .tx-info {
-      min-width: 0;
-    }
-
-    .tx-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tx-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tx-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .tx-amount {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .tx-amount.in {
-      color: var(--picpay-green-dark);
-    }
-
-    .tx-amount.out {
-      color: var(--text-primary);
-    }
-
-    .tx-date {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* Toast discreto */
-    .feedback-toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(18px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(20px);
-      width: calc(100% - 32px);
-      max-width: 398px;
-      background-color: #141E19;
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 12px 16px;
-      font-size: 13px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 95;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .feedback-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-
-    .feedback-toast-close {
-      background: transparent;
-      border: none;
-      color: #6EE7B7;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    /* Modais / Bottom Sheets */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.62);
-      display: none;
-      justify-content: center;
-      align-items: flex-end;
-      z-index: 75;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .sheet-card {
-      width: 100%;
-      max-width: 430px;
-      max-height: 92dvh;
-      background-color: #FFFFFF;
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
-      overflow-y: auto;
-      padding: 12px 20px calc(24px + env(safe-area-inset-bottom)) 20px;
-      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.28);
-      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes sheetUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .sheet-handle {
-      width: 38px;
-      height: 4px;
-      border-radius: 999px;
-      background-color: #D0D7D4;
-      margin: 0 auto 14px auto;
-    }
-
-    .sheet-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .sheet-step-tag {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--picpay-green-dark);
-    }
-
-    .sheet-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-top: 2px;
-    }
-
-    .sheet-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: none;
-      background-color: var(--bg-surface);
-      color: var(--text-secondary);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .step-progress {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .step-bar {
-      height: 5px;
-      border-radius: 999px;
-      background-color: #E2E8E5;
-    }
-
-    .step-bar.active, .step-bar.done {
-      background-color: var(--picpay-green);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .form-input {
-      width: 100%;
-      height: 46px;
-      border-radius: 14px;
-      border: 1.5px solid #D0D7D4;
-      padding: 0 14px;
-      font-size: 15px;
-      color: var(--text-primary);
-      background-color: #FFFFFF;
-      outline: none;
-    }
-
-    .form-input:focus {
-      border-color: var(--picpay-green);
-    }
-
-    .amount-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .amount-prefix {
-      position: absolute;
-      left: 14px;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      pointer-events: none;
-    }
-
-    .amount-input {
-      padding-left: 44px;
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    .helper-text {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-    }
-
-    .error-banner {
-      display: none;
-      background-color: var(--danger-soft);
-      color: var(--danger);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .error-banner.show {
-      display: block;
-    }
-
-    .summary-card {
-      background-color: var(--bg-surface);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 7px 0;
-      font-size: 13px;
-      border-bottom: 1px solid #E2E8E5;
-    }
-
-    .summary-row:last-child {
-      border-bottom: none;
-    }
-
-    .summary-key {
-      color: var(--text-secondary);
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-
-    .summary-val {
-      color: var(--text-primary);
-      font-weight: 600;
-      text-align: right;
-      word-break: break-word;
-    }
-
-    .summary-val.highlight {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--picpay-green-dark);
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      height: 48px;
-      border-radius: 999px;
-      border: none;
-      background-color: var(--picpay-green);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary:active {
-      background-color: var(--picpay-green-dark);
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      height: 48px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1.5px solid #D0D7D4;
-      background-color: #FFFFFF;
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .btn-soft-green {
-      width: 100%;
-      height: 44px;
-      border-radius: 999px;
-      border: 1.5px solid var(--picpay-green-border);
-      background-color: var(--picpay-green-soft);
-      color: var(--picpay-green-dark);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-
-    .btn-danger-soft {
-      width: 100%;
-      height: 44px;
-      border-radius: 999px;
-      border: 1.5px solid #FECACA;
-      background-color: var(--danger-soft);
-      color: var(--danger);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .step-panel { display: none; }
-    .step-panel.active { display: block; }
-
-    .receipt-top {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .receipt-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background-color: var(--picpay-green-soft);
-      color: var(--picpay-green-dark);
-      font-size: 22px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-
-    .receipt-amount {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    /* Câmera real */
-    .camera-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: #0B120E;
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      border: 1.5px solid #24332C;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .camera-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .camera-box.live video {
-      display: block;
-    }
-
-    .scanner-reticle {
-      position: absolute;
-      inset: 22px;
-      border: 2px solid rgba(17, 199, 111, 0.85);
-      border-radius: 14px;
-      pointer-events: none;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.28);
-    }
-
-    .scanner-laser {
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #11C76F, #FFFFFF, #11C76F, transparent);
-      box-shadow: 0 0 10px #11C76F;
-      animation: scanSweep 2.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes scanSweep {
-      0%, 100% { top: 24%; opacity: 0.75; }
-      50% { top: 74%; opacity: 1; }
-    }
-
-    .camera-fallback {
-      padding: 18px;
-      text-align: center;
-      color: #F0F5F2;
-      font-size: 13px;
-      line-height: 1.45;
-      z-index: 2;
-    }
-
-    .camera-box.live .camera-fallback {
-      display: none;
-    }
-
-    /* Cofrinhos */
-    .cofrinho-total-banner {
-      background: linear-gradient(135deg, #11C76F 0%, #0A9652 100%);
-      color: #FFFFFF;
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .cofrinho-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .cofrinho-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .cofrinho-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .cofrinho-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .cofrinho-goal {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .cofrinho-saved {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--picpay-green-dark);
-      text-align: right;
-    }
-
-    .cofrinho-progress-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background-color: #DCE4E0;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .cofrinho-progress-fill {
-      height: 100%;
-      background-color: var(--picpay-green);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .cofrinho-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-    }
-
-    .mini-btn-deposit {
-      height: 36px;
-      border-radius: 999px;
-      border: none;
-      background-color: var(--picpay-green);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-btn-withdraw {
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid #D0D7D4;
-      background-color: #FFFFFF;
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-btn-del {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid #FECACA;
-      background-color: var(--danger-soft);
-      color: var(--danger);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .create-box {
-      background-color: var(--picpay-green-soft);
-      border: 1px solid var(--picpay-green-border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .create-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    /* Cartão Virtual */
-    .p-card-visual {
-      background: linear-gradient(135deg, #14241C 0%, #0A5C34 100%);
-      color: #FFFFFF;
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(10, 92, 52, 0.25);
-    }
-
-    .p-card-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    .p-card-number {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      margin: 20px 0 14px 0;
-    }
-
-    .sim-status-box {
-      background-color: var(--picpay-green-soft);
-      border: 1px solid var(--picpay-green-border);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 12px;
-      color: var(--picpay-green-dark);
-      font-weight: 600;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .sim-status-box.active {
-      display: block;
-    }
+    .tx-name { font-size: 14px; font-weight: 700; }
+    .tx-sub { font-size: 12px; color: var(--muted); }
+    .tx-val { font-size: 14px; font-weight: 700; color: #00A868; }
   </style>
 </head>
 <body>
-  <div class="app-frame">
-    <!-- Banner Notificação Estilo iOS -->
-    <div class="ios-push-banner" id="iosPushBanner" onclick="hideIosPushBanner()">
-      <div class="ios-push-icon">P</div>
-      <div class="ios-push-content">
-        <div class="ios-push-top">
-          <span class="ios-push-app">PicPay</span>
-          <span class="ios-push-time">agora</span>
-        </div>
-        <div class="ios-push-msg" id="iosPushBannerMsg">Você recebeu uma transferência Pix.</div>
+  <!-- Banner de notificação -->
+  <div id="notifBanner" class="notif-banner" role="alert">
+    <div class="notif-icon">P</div>
+    <div class="notif-body">
+      <div class="notif-top">
+        <span class="notif-tag">Transferência recebida</span>
+        <span id="notifTime" class="notif-time">Agora</span>
       </div>
-    </div>
-
-    <!-- Cabeçalho Verde PicPay -->
-    <header class="header-picpay">
-      <div class="header-top">
-        <div class="profile-group">
-          <div class="avatar-wrap" id="avatarWrap">
-            <button type="button" class="avatar-btn" id="avatarBtn" onclick="triggerAvatarUpload()" aria-label="Alterar foto de perfil">
-              <img id="avatarImg" src="" alt="Foto de Matheus" />
-              <span class="avatar-initials">MA</span>
-            </button>
-            <button type="button" class="remove-photo-btn" onclick="removeAvatarPhoto(event)" aria-label="Remover foto">×</button>
-            <input type="file" id="avatarFileInput" accept="image/*" style="display: none;" onchange="handleAvatarFileSelect(event)" />
-          </div>
-
-          <!-- Segurar 1.5s aqui abre o painel secreto de notificações -->
-          <div class="greeting-area" id="greetingHoldArea">
-            <div class="greeting-sub">Bem-vindo de volta</div>
-            <h1 class="greeting-title">Olá, Matheus</h1>
-          </div>
-        </div>
-
-        <div class="header-actions">
-          <button type="button" class="icon-circle-btn" onclick="toggleBalanceHidden()" aria-label="Mostrar ou ocultar saldo">
-            <svg id="iconEyeOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            <svg id="iconEyeClosed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
-              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-              <line x1="1" y1="1" x2="23" y2="23"></line>
-            </svg>
-          </button>
-
-          <button type="button" class="icon-circle-btn" onclick="showToast('Notificações', 'Nenhuma pendência no momento.')" aria-label="Notificações">
-            <span class="notif-dot" id="bellNotifDot"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Conteúdo Principal -->
-    <main class="main-content">
-      <!-- Saldo em conta clicável -->
-      <section class="balance-section">
-        <div class="balance-header-row">
-          <span class="balance-label">Saldo em conta</span>
-          <span class="yield-badge">Rende 102% do CDI</span>
-        </div>
-
-        <button type="button" class="balance-click-trigger" id="balanceDisplayBtn" onclick="openInlineBalanceEditor()">
-          <span class="balance-value" id="balanceValueText">R$ 3.850,00</span>
-        </button>
-
-        <div class="balance-inline-editor" id="balanceInlineEditor">
-          <input type="text" inputmode="decimal" class="balance-inline-input" id="balanceInlineInput" placeholder="0,00" onkeydown="handleBalanceKeydown(event)" />
-          <button type="button" class="balance-save-btn" onclick="commitInlineBalance()">Salvar</button>
-          <button type="button" class="balance-cancel-btn" onclick="closeInlineBalanceEditor()">Cancelar</button>
-        </div>
-      </section>
-
-      <!-- Carrossel de Ações -->
-      <section class="actions-section" aria-label="Ações rápidas">
-        <div class="actions-carousel">
-          <button type="button" class="action-item" onclick="openPixFlow()">
-            <div class="action-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.66 6.34a2.83 2.83 0 0 0-4 0l-2.07 2.07a1.4 1.4 0 0 1-1.98 0L7.54 6.34a2.83 2.83 0 0 0-4 4l2.07 2.07a1.4 1.4 0 0 1 0 1.98l-2.07 2.07a2.83 2.83 0 0 0 4 4l2.07-2.07a1.4 1.4 0 0 1 1.98 0l2.07 2.07a2.83 2.83 0 0 0 4-4l-2.07-2.07a1.4 1.4 0 0 1 0-1.98l2.07-2.07a2.83 2.83 0 0 0 0-4zM12 14.12 9.88 12 12 9.88 14.12 12 12 14.12z"/>
-              </svg>
-            </div>
-            <span class="action-label">Pix</span>
-          </button>
-
-          <button type="button" class="action-item" onclick="openPayCameraModal()">
-            <div class="action-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
-                <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
-                <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
-                <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
-                <rect x="7" y="7" width="3" height="3"></rect>
-                <rect x="14" y="7" width="3" height="3"></rect>
-                <rect x="7" y="14" width="3" height="3"></rect>
-                <path d="M14 14h3v3h-3z"></path>
-              </svg>
-            </div>
-            <span class="action-label">Pagar</span>
-          </button>
-
-          <button type="button" class="action-item" onclick="openCofrinhosModal()">
-            <div class="action-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path>
-                <path d="M2 9v1c0 1.1.9 2 2 2h1"></path>
-              </svg>
-            </div>
-            <span class="action-label">Cofrinhos</span>
-          </button>
-
-          <button type="button" class="action-item" onclick="openCobrarModal()">
-            <div class="action-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="1" x2="12" y2="23"></line>
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-              </svg>
-            </div>
-            <span class="action-label">Cobrar</span>
-          </button>
-
-          <button type="button" class="action-item" onclick="openCartoesModal()">
-            <div class="action-circle">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-                <line x1="2" y1="10" x2="22" y2="10"></line>
-              </svg>
-            </div>
-            <span class="action-label">Cartões</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Atalho rápido -->
-      <div class="quick-banner" onclick="openPixFlow()">
-        <div class="quick-banner-left">
-          <div class="quick-banner-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-          </div>
-          <div>
-            <div class="quick-banner-title">Transferir via Pix</div>
-            <div class="quick-banner-sub">Envio imediato com comprovante na hora</div>
-          </div>
-        </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </div>
-
-      <!-- Extrato / Atividades -->
-      <section class="history-section" aria-label="Extrato e Atividades">
-        <div class="history-header">
-          <h2 class="history-title">Extrato / Atividades</h2>
-          <button type="button" class="restore-btn" onclick="restoreDefaultHistory()">Restaurar padrão</button>
-        </div>
-        <div class="history-list" id="historyList"></div>
-      </section>
-    </main>
-
-    <!-- Toast -->
-    <div class="feedback-toast" id="feedbackToast" role="status">
-      <span id="feedbackToastText"></span>
-      <button type="button" class="feedback-toast-close" onclick="hideToast()">OK</button>
-    </div>
-
-    <!-- Modal Pix 3 Etapas -->
-    <div class="modal-backdrop" id="pixModalBackdrop" onclick="handleBackdropClose(event, 'pixModalBackdrop', closePixFlow)">
-      <div class="sheet-card" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <div>
-            <div class="sheet-step-tag" id="pixStepTag">Área Pix • Etapa 1 de 3</div>
-            <h3 class="sheet-title" id="pixSheetTitle">Destinatário e valor</h3>
-          </div>
-          <button type="button" class="sheet-close-btn" onclick="closePixFlow()">✕</button>
-        </div>
-
-        <div class="step-progress">
-          <div class="step-bar active" id="stepBar1"></div>
-          <div class="step-bar" id="stepBar2"></div>
-          <div class="step-bar" id="stepBar3"></div>
-        </div>
-
-        <!-- Etapa 1 -->
-        <div class="step-panel active" id="pixPanelStep1">
-          <div class="form-group">
-            <label class="form-label" for="pixKeyInput">Chave Pix</label>
-            <input type="text" class="form-input" id="pixKeyInput" placeholder="CPF, celular, e-mail ou chave aleatória" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="pixRecipientInput">Nome de quem vai receber</label>
-            <input type="text" class="form-input" id="pixRecipientInput" placeholder="Ex.: Mariana Costa" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="pixAmountInput">Valor do Pix</label>
-            <div class="amount-box">
-              <span class="amount-prefix">R$</span>
-              <input type="text" inputmode="decimal" class="form-input amount-input" id="pixAmountInput" placeholder="0,00" />
-            </div>
-            <div class="helper-text">Saldo disponível: <strong id="pixAvailableBalance">R$ 3.850,00</strong></div>
-          </div>
-          <div class="error-banner" id="pixErrorStep1"></div>
-          <button type="button" class="btn-primary" onclick="advanceToStep2()">Continuar</button>
-        </div>
-
-        <!-- Etapa 2 -->
-        <div class="step-panel" id="pixPanelStep2">
-          <div class="summary-card">
-            <div class="summary-row">
-              <span class="summary-key">Valor</span>
-              <span class="summary-val highlight" id="reviewAmount">R$ 0,00</span>
-            </div>
-            <div class="summary-row">
-              <span class="summary-key">Destinatário</span>
-              <span class="summary-val" id="reviewRecipient">-</span>
-            </div>
-            <div class="summary-row">
-              <span class="summary-key">Chave Pix</span>
-              <span class="summary-val" id="reviewKey">-</span>
-            </div>
-            <div class="summary-row">
-              <span class="summary-key">Pagador</span>
-              <span class="summary-val">Matheus • Conta PicPay</span>
-            </div>
-          </div>
-          <div class="error-banner" id="pixErrorStep2"></div>
-          <div class="btn-row">
-            <button type="button" class="btn-secondary" onclick="backToStep1()">Voltar</button>
-            <button type="button" class="btn-primary" onclick="confirmPixTransaction()">Confirmar Pix</button>
-          </div>
-        </div>
-
-        <!-- Etapa 3 -->
-        <div class="step-panel" id="pixPanelStep3">
-          <div class="receipt-top">
-            <div class="receipt-badge">✓</div>
-            <div class="sheet-step-tag">Comprovante Pix</div>
-            <div class="receipt-amount" id="receiptAmount">R$ 0,00</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-row">
-              <span class="summary-key">Status</span>
-              <span class="summary-val" style="color: var(--picpay-green-dark);">Concluído</span>
-            </div>
-            <div class="summary-row">
-              <span class="summary-key">Destinatário</span>
-              <span class="summary-val" id="receiptRecipient">-</span>
-            </div>
-            <div class="summary-row">
-              <span class="summary-key">Chave Pix</span>
-              <span class="summary-val" id="receiptKey">-</span>
-            </div>
-            <div class="summary-row">
-              <span class="summary-key">Data e hora</span>
-              <span class="summary-val" id="receiptDateTime">-</span>
-            </div>
-            <div class="summary-row">
-              <span class="summary-key">Autenticação</span>
-              <span class="summary-val" id="receiptTxId" style="font-family: ui-monospace, monospace; font-size: 12px;">-</span>
-            </div>
-          </div>
-          <button type="button" class="btn-primary" onclick="closePixFlow()">Concluir</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Pagar com Câmera Real -->
-    <div class="modal-backdrop" id="payCameraBackdrop" onclick="handleBackdropClose(event, 'payCameraBackdrop', closePayCameraModal)">
-      <div class="sheet-card" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <div>
-            <div class="sheet-step-tag">Pagar • Leitor QR e Boleto</div>
-            <h3 class="sheet-title">Aponte a câmera para pagar</h3>
-          </div>
-          <button type="button" class="sheet-close-btn" onclick="closePayCameraModal()">✕</button>
-        </div>
-
-        <div class="camera-box" id="cameraBox">
-          <video id="cameraVideo" playsinline autoplay muted></video>
-          <div class="scanner-reticle"></div>
-          <div class="scanner-laser"></div>
-          <div class="camera-fallback" id="cameraFallbackText">
-            Iniciando câmera traseira... Se não abrir, toque em "Simular leitura QR" ou digite os dados abaixo.
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="boletoCodeInput">Código QR / Linha digitável</label>
-          <input type="text" class="form-input" id="boletoCodeInput" placeholder="00020126580014BR.GOV.BCB.PIX..." />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="boletoAmountInput">Valor do pagamento (R$)</label>
-          <div class="amount-box">
-            <span class="amount-prefix">R$</span>
-            <input type="text" inputmode="decimal" class="form-input amount-input" id="boletoAmountInput" placeholder="0,00" />
-          </div>
-        </div>
-
-        <div class="error-banner" id="payCameraError"></div>
-
-        <div class="btn-row">
-          <button type="button" class="btn-secondary" onclick="simulateQrScan()">Simular leitura QR</button>
-          <button type="button" class="btn-primary" onclick="confirmBoletoPayment()">Pagar agora</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Cofrinhos Interativos -->
-    <div class="modal-backdrop" id="cofrinhosBackdrop" onclick="handleBackdropClose(event, 'cofrinhosBackdrop', closeCofrinhosModal)">
-      <div class="sheet-card" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <div>
-            <div class="sheet-step-tag">Cofrinhos • Rendendo 102% CDI</div>
-            <h3 class="sheet-title">Seus objetivos guardados</h3>
-          </div>
-          <button type="button" class="sheet-close-btn" onclick="closeCofrinhosModal()">✕</button>
-        </div>
-
-        <div class="cofrinho-total-banner">
-          <div>
-            <div style="font-size: 12px; opacity: 0.9;">Total nos Cofrinhos</div>
-            <div style="font-size: 22px; font-weight: 800; margin-top: 2px;" id="cofrinhosTotalText">R$ 0,00</div>
-          </div>
-          <div style="text-align: right;">
-            <div style="font-size: 12px; opacity: 0.9;">Saldo em conta</div>
-            <div style="font-size: 14px; font-weight: 700;" id="cofrinhoFreeBalance">R$ 0,00</div>
-          </div>
-        </div>
-
-        <div class="cofrinho-list" id="cofrinhosList"></div>
-
-        <div class="form-group">
-          <label class="form-label" for="cofrinhoMoveAmount">Valor para guardar ou resgatar (R$)</label>
-          <input type="text" inputmode="decimal" class="form-input" id="cofrinhoMoveAmount" placeholder="Ex.: 200,00" />
-        </div>
-
-        <div class="error-banner" id="cofrinhosError"></div>
-
-        <div class="create-box">
-          <div class="form-label">Criar novo Cofrinho</div>
-          <div class="create-grid">
-            <input type="text" class="form-input" id="newCofrinhoName" placeholder="Nome (ex.: Moto)" style="height: 42px; font-size: 14px;" />
-            <input type="text" inputmode="decimal" class="form-input" id="newCofrinhoGoal" placeholder="Meta R$" style="height: 42px; font-size: 14px;" />
-          </div>
-          <button type="button" class="btn-primary" style="height: 42px; font-size: 14px;" onclick="createNewCofrinho()">Adicionar Cofrinho</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Cobrar -->
-    <div class="modal-backdrop" id="cobrarBackdrop" onclick="handleBackdropClose(event, 'cobrarBackdrop', closeCobrarModal)">
-      <div class="sheet-card" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <div>
-            <div class="sheet-step-tag">Cobrar • Pix Copia e Cola</div>
-            <h3 class="sheet-title">Gerar link de cobrança</h3>
-          </div>
-          <button type="button" class="sheet-close-btn" onclick="closeCobrarModal()">✕</button>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="chargeDescInput">Descrição da cobrança</label>
-          <input type="text" class="form-input" id="chargeDescInput" placeholder="Ex.: Churrasco sábado" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="chargeValInput">Valor (R$)</label>
-          <input type="text" inputmode="decimal" class="form-input" id="chargeValInput" placeholder="0,00" />
-        </div>
-        <div class="summary-card">
-          <div class="summary-row">
-            <span class="summary-key">Recebedor</span>
-            <span class="summary-val">Matheus</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Chave Pix</span>
-            <span class="summary-val">matheus@picpay.pix.br</span>
-          </div>
-        </div>
-        <button type="button" class="btn-primary" onclick="copyChargeLink()">Gerar e copiar código Pix</button>
-      </div>
-    </div>
-
-    <!-- Modal Cartões -->
-    <div class="modal-backdrop" id="cartoesBackdrop" onclick="handleBackdropClose(event, 'cartoesBackdrop', closeCartoesModal)">
-      <div class="sheet-card" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <div>
-            <div class="sheet-step-tag">PicPay Card • Virtual</div>
-            <h3 class="sheet-title">Seu cartão virtual</h3>
-          </div>
-          <button type="button" class="sheet-close-btn" onclick="closeCartoesModal()">✕</button>
-        </div>
-
-        <div class="p-card-visual">
-          <div class="p-card-row">
-            <span>PICPAY CARD</span>
-            <span id="cardStatusBadge">ATIVO</span>
-          </div>
-          <div class="p-card-number" id="cardNumberDisplay">•••• •••• •••• 7394</div>
-          <div class="p-card-row">
-            <span>MATHEUS</span>
-            <span id="cardCvvDisplay">VAL 09/30 • CVV •••</span>
-          </div>
-        </div>
-
-        <div class="summary-card">
-          <div class="summary-row">
-            <span class="summary-key">Limite disponível</span>
-            <span class="summary-val highlight" id="cardLimitDisplay">R$ 6.200,00</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Fatura atual</span>
-            <span class="summary-val">R$ 418,90</span>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn-secondary" onclick="toggleCardDetails()">Mostrar/Ocultar dados</button>
-          <button type="button" class="btn-primary" onclick="closeCartoesModal()">Fechar</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Comprovante de Transação do Histórico -->
-    <div class="modal-backdrop" id="txDetailBackdrop" onclick="handleBackdropClose(event, 'txDetailBackdrop', closeTxDetailModal)">
-      <div class="sheet-card" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <div>
-            <div class="sheet-step-tag">Detalhes da movimentação</div>
-            <h3 class="sheet-title" id="txDetailTitle">Comprovante</h3>
-          </div>
-          <button type="button" class="sheet-close-btn" onclick="closeTxDetailModal()">✕</button>
-        </div>
-        <div class="summary-card" id="txDetailSummary"></div>
-        <button type="button" class="btn-primary" onclick="closeTxDetailModal()">Fechar</button>
-      </div>
-    </div>
-
-    <!-- Modal Secreto: Simulador de Notificações de Transferência Recebida -->
-    <div class="modal-backdrop" id="notifSimBackdrop" onclick="handleBackdropClose(event, 'notifSimBackdrop', closeNotifSimModal)">
-      <div class="sheet-card" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <div>
-            <div class="sheet-step-tag">Modo Gravação • Tela de Bloqueio</div>
-            <h3 class="sheet-title">Simular Transferências</h3>
-          </div>
-          <button type="button" class="sheet-close-btn" onclick="closeNotifSimModal()">✕</button>
-        </div>
-
-        <button type="button" class="btn-soft-green" id="enableNativeNotifBtn" onclick="requestIosNotificationPermission()">
-          Ativar Notificações na Tela de Bloqueio (iPhone)
-        </button>
-
-        <div class="form-group">
-          <label class="form-label" for="simSenderInput">Nome de quem enviou</label>
-          <input type="text" class="form-input" id="simSenderInput" value="Lucas Almeida" placeholder="Ex.: Lucas Almeida" />
-        </div>
-
-        <div class="form-row-2">
-          <div>
-            <label class="form-label" for="simAmountInput">Valor (R$)</label>
-            <input type="text" inputmode="decimal" class="form-input" id="simAmountInput" value="150,00" placeholder="150,00" />
-          </div>
-          <div>
-            <label class="form-label" for="simCountInput">Qtd. de vezes</label>
-            <input type="number" inputmode="numeric" min="1" max="20" class="form-input" id="simCountInput" value="3" />
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div>
-            <label class="form-label" for="simDelayInput">Atraso inicial (seg)</label>
-            <input type="number" inputmode="numeric" min="0" max="60" class="form-input" id="simDelayInput" value="5" />
-          </div>
-          <div>
-            <label class="form-label" for="simIntervalInput">Intervalo (seg)</label>
-            <input type="number" inputmode="numeric" min="1" max="60" class="form-input" id="simIntervalInput" value="3" />
-          </div>
-        </div>
-
-        <div class="helper-text" style="margin-bottom: 12px;">
-          Dica: Adicione este site à <strong>Tela de Início</strong> do iPhone, toque em <strong>Ativar Notificações</strong> acima, inicie os envios e bloqueie a tela durante o atraso inicial.
-        </div>
-
-        <div class="sim-status-box" id="simStatusBox"></div>
-        <div class="error-banner" id="simErrorBanner"></div>
-
-        <button type="button" class="btn-primary" onclick="startNotificationSimulation()">Iniciar Envios</button>
-        <button type="button" class="btn-danger-soft" id="cancelSimBtn" style="display: none;" onclick="cancelNotificationSimulation()">Parar Envios</button>
+      <div id="notifSender" class="notif-sender">Lucas Almeida</div>
+      <div class="notif-text">
+        Você recebeu um Pix de <span id="notifAmount" class="notif-val">R$ 150,00</span>
       </div>
     </div>
   </div>
 
+  <!-- ============== TELA 1: INÍCIO ============== -->
+  <section id="homeScreen" class="screen active">
+    <header class="home-hero">
+      <div class="home-topbar">
+        <!-- Segure 1.5s aqui para abrir o painel secreto -->
+        <div id="holdTrigger" class="avatar-trigger" title="Segure para editar saldo ou simular transferência">M</div>
+
+        <div class="search-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar</span>
+        </div>
+
+        <button class="top-badge-btn" type="button" onclick="openPanel()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="red-badge">23</span>
+        </button>
+
+        <button class="top-badge-btn" type="button" onclick="replayLastNotification()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="red-badge">69</span>
+        </button>
+      </div>
+
+      <div class="bank-pills">
+        <div class="pill-picpay">
+          <span class="pic-dot">P</span>
+          <span>PicPay</span>
+        </div>
+        <div class="pill-add">
+          <div class="mini-banks">
+            <span class="mini-bank mb-nu">nu</span>
+            <span class="mini-bank mb-mp">MP</span>
+            <span class="mini-bank mb-it">it</span>
+          </div>
+          <span>Adicionar conta</span>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="account-card-top">
+          <span class="account-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="16" y1="12" x2="18" y2="12"></line>
+            </svg>
+            Conta
+          </span>
+          <button class="ver-extrato-btn" type="button" onclick="openExtrato()">
+            Ver extrato
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="balance-row">
+          <div id="balanceDisplay" class="balance-value">R$ 0,00</div>
+          <button id="eyeToggle" class="eye-btn" type="button" aria-label="Ocultar saldo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <div class="cdi-sub">Pode render 102% do CDI</div>
+
+        <div class="card-actions">
+          <button class="card-act-btn" type="button" onclick="openPanel()">Trazer saldo</button>
+          <button class="card-act-btn" type="button" onclick="openPanel()">Guardar</button>
+        </div>
+      </div>
+
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+    </header>
+
+    <main class="home-body">
+      <h2 class="section-title">Pro dia a dia</h2>
+
+      <div class="quick-grid">
+        <div class="quick-item" onclick="showScreen('pixScreen')">
+          <div class="quick-box green">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 22 12 12 22 2 12 12 2"></polygon>
+              <path d="M9 12h6"></path>
+              <path d="M12 9v6"></path>
+            </svg>
+          </div>
+          <span class="quick-label">Pix</span>
+        </div>
+
+        <div class="quick-item" onclick="openPanel()">
+          <div class="quick-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="6" x2="4" y2="18"></line>
+              <line x1="8" y1="6" x2="8" y2="18"></line>
+              <line x1="12" y1="6" x2="12" y2="18"></line>
+              <line x1="16" y1="6" x2="16" y2="18"></line>
+              <line x1="20" y1="6" x2="20" y2="18"></line>
+            </svg>
+          </div>
+          <span class="quick-label">Pagamentos</span>
+        </div>
+
+        <div class="quick-item" onclick="openPanel()">
+          <div class="quick-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 10c0-3.5-3.1-6-7-6s-7 2.5-7 6c0 2.5 1.4 4.6 3.5 5.6V19h2v-2h3v2h2v-3.4c2.1-1 3.5-3.1 3.5-5.6z"></path>
+              <circle cx="15" cy="9" r="1"></circle>
+            </svg>
+          </div>
+          <span class="quick-label">Cofrinhos</span>
+        </div>
+
+        <div class="quick-item" onclick="openPanel()">
+          <div class="quick-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="12" rx="2"></rect>
+              <line x1="4" y1="11" x2="20" y2="11"></line>
+              <circle cx="8" cy="18" r="1.5"></circle>
+              <circle cx="16" cy="18" r="1.5"></circle>
+            </svg>
+          </div>
+          <span class="quick-label">Cartão de<br>transporte</span>
+        </div>
+      </div>
+
+      <div class="cards-head">
+        <h2 class="section-title" style="margin:0;">Cartões</h2>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+
+      <div class="cards-banner">
+        <div class="mc-circles">
+          <span class="mc-c1"></span>
+          <span class="mc-c2"></span>
+        </div>
+        <div class="cards-banner-text">
+          Encontre tudo sobre o seu<br>PicPay Card aqui.
+        </div>
+      </div>
+    </main>
+
+    <button class="floating-pay" type="button" onclick="showScreen('pixScreen')">
+      <span>Pagar</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+        <rect x="14" y="14" width="3" height="3"></rect>
+        <rect x="19" y="19" width="2" height="2"></rect>
+      </svg>
+    </button>
+
+    <nav class="bottom-nav">
+      <div class="nav-item" onclick="showScreen('homeScreen')">
+        <div class="nav-home-pill">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 10v10h14V10"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-item" onclick="openPanel()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span>Cartão</span>
+      </div>
+      <div class="nav-item" onclick="openPanel()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 15h6l4-2 5 2h5"></path>
+          <circle cx="12" cy="7" r="2.5"></circle>
+        </svg>
+        <span>Empréstimos</span>
+      </div>
+      <div class="nav-item" onclick="openPanel()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l1 13H5L6 7z"></path>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+        </svg>
+        <span>Shop</span>
+      </div>
+      <div class="nav-item" onclick="openPanel()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <span>Menu</span>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ============== TELA 2: ÁREA PIX ============== -->
+  <section id="pixScreen" class="screen pix-screen">
+    <div class="pix-header">
+      <div class="pix-topbar">
+        <button class="pix-icon-btn" type="button" onclick="showScreen('homeScreen')" aria-label="Voltar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <button class="pix-icon-btn" type="button" onclick="openPanel()" aria-label="Ajuda">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <h1 class="pix-title">Área Pix</h1>
+    </div>
+
+    <div class="pix-card">
+      <div class="pix-actions">
+        <div class="pix-action" onclick="openPanel()">
+          <div class="pix-tile green">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="8 7 17 7 17 16"></polyline>
+            </svg>
+          </div>
+          <span class="pix-badge-12x">EM ATÉ 12X</span>
+          <span class="pix-action-label">Transferir</span>
+        </div>
+
+        <div class="pix-action" onclick="openPanel()">
+          <div class="pix-tile">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <rect x="14" y="14" width="3" height="3"></rect>
+            </svg>
+          </div>
+          <span class="pix-action-label">Pagar QR<br>Code</span>
+        </div>
+
+        <div class="pix-action" onclick="openPanel()">
+          <div class="pix-tile">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="17" y1="7" x2="7" y2="17"></line>
+              <polyline points="16 17 7 17 7 8"></polyline>
+            </svg>
+          </div>
+          <span class="pix-action-label">Receber</span>
+        </div>
+
+        <div class="pix-action" onclick="openPanel()">
+          <div class="pix-tile">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </div>
+          <span class="pix-action-label">Pix Copia e<br>Cola</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pix-card">
+      <div class="pix-cards-head">
+        <h2 class="pix-sub-title">Meus cartões pra fazer Pix</h2>
+        <div class="gear-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <p class="pix-desc">Adicione cartões de crédito de qualquer banco.</p>
+
+      <div class="dashed-row">
+        <div class="dashed-box" onclick="openPanel()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <line x1="17" y1="15" x2="21" y2="15"></line>
+            <line x1="19" y1="13" x2="19" y2="17"></line>
+          </svg>
+          <span>Adicionar</span>
+        </div>
+        <div class="dashed-box"></div>
+      </div>
+    </div>
+
+    <div class="pix-card">
+      <h2 class="pix-sub-title">Meus contatos</h2>
+
+      <div class="contacts-row">
+        <div class="contact-item" onclick="quickSelectSender('Shoraya Rej...')">
+          <div class="contact-avatar">SR</div>
+          <div class="contact-name">Shoraya Rej...</div>
+          <div class="contact-bank">PicPay</div>
+        </div>
+        <div class="contact-item" onclick="quickSelectSender('Laisa Marques')">
+          <div class="contact-avatar">LM</div>
+          <div class="contact-name">Laisa Marqu...</div>
+          <div class="contact-bank">Banco Inter</div>
+        </div>
+        <div class="contact-item" onclick="quickSelectSender('Miguel Gonzalez')">
+          <div class="contact-avatar">MG</div>
+          <div class="contact-name">Miguel Gonz...</div>
+          <div class="contact-bank">Banco Inter</div>
+        </div>
+        <div class="contact-item" onclick="quickSelectSender('Joao Matheus')">
+          <div class="contact-avatar">JM</div>
+          <div class="contact-name">Joao Mathe...</div>
+          <div class="contact-bank">Bco Do Bras...</div>
+        </div>
+      </div>
+
+      <button class="btn-all-contacts" type="button" onclick="openPanel()">Ver todos os contatos</button>
+    </div>
+  </section>
+
+  <!-- ============== PAINEL SECRETO ============== -->
+  <div id="secretPanel" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 class="modal-title">Controle da conta</h3>
+        <button class="modal-close" type="button" onclick="closePanel()">X</button>
+      </div>
+
+      <div class="replay-box">
+        <div id="lastNotifSummary" style="font-size:12.5px;">
+          Última: <strong>Lucas Almeida</strong> &bull; <strong>R$ 150,00</strong>
+        </div>
+        <button class="replay-btn" type="button" onclick="replayLastNotification()">Rever aviso</button>
+      </div>
+
+      <div class="field">
+        <label class="label" for="manualBalanceInput">Alterar saldo atual manualmente (R$)</label>
+        <input id="manualBalanceInput" class="input" type="number" step="0.01" value="0.00" />
+        <button class="btn-sec" type="button" onclick="applyManualBalance()">Salvar novo saldo</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #ECECEF;margin:14px 0;" />
+
+      <div class="field">
+        <label class="label" for="senderInput">Quem enviou o Pix</label>
+        <input id="senderInput" class="input" type="text" value="Lucas Almeida" />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label class="label" for="amountInput">Valor recebido (R$)</label>
+          <input id="amountInput" class="input" type="number" step="0.01" min="0.01" value="150.00" />
+        </div>
+        <div class="field">
+          <label class="label" for="delayInput">Atraso (seg)</label>
+          <input id="delayInput" class="input" type="number" min="0" max="60" value="1" />
+        </div>
+      </div>
+
+      <button class="btn-main" type="button" onclick="triggerTransfer()">Receber transferência com notificação</button>
+      <button class="btn-sec" type="button" onclick="resetAll()">Zerar saldo (R$ 0,00)</button>
+    </div>
+  </div>
+
+  <!-- ============== MODAL EXTRATO ============== -->
+  <div id="extratoModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 class="modal-title">Extrato</h3>
+        <button class="modal-close" type="button" onclick="closeExtrato()">X</button>
+      </div>
+      <div id="txList"></div>
+    </div>
+  </div>
+
   <script>
-    // Chaves exclusivas no localStorage para não interferir na outra carteira
-    const STORAGE = {
-      BALANCE: 'picpay_pwa_v1_balance',
-      AVATAR: 'picpay_pwa_v1_avatar',
-      HISTORY: 'picpay_pwa_v1_history',
-      HIDDEN: 'picpay_pwa_v1_hidden',
-      COFRINHOS: 'picpay_pwa_v1_cofrinhos'
+    const KEYS = {
+      balance: 'picpay_exact_balance',
+      hidden: 'picpay_exact_hidden',
+      txs: 'picpay_exact_txs',
+      lastNotif: 'picpay_exact_last'
     };
 
-    const INITIAL_DATA = {
-      balance: 3850.00,
-      avatar: '',
-      hidden: false,
-      cofrinhos: [
-        { id: 'cof-1', name: 'Reserva de emergência', saved: 1800.00, goal: 5000.00 },
-        { id: 'cof-2', name: 'Viagem fim de ano', saved: 950.00, goal: 3000.00 }
-      ],
-      history: [
-        {
-          id: 'pp-tx-1',
-          title: 'Transferência recebida',
-          subtitle: 'Gabriel Souza • Pix',
-          amount: 640.00,
-          type: 'in',
-          dateLabel: 'Hoje'
-        },
-        {
-          id: 'pp-tx-2',
-          title: 'Pagamento QR Code',
-          subtitle: 'Padaria Central • Saldo',
-          amount: -38.90,
-          type: 'out',
-          dateLabel: 'Ontem'
-        },
-        {
-          id: 'pp-tx-3',
-          title: 'Pix enviado',
-          subtitle: 'Fernanda Lima • Chave Pix',
-          amount: -120.00,
-          type: 'out',
-          dateLabel: '10 dez'
-        }
-      ]
-    };
+    let balance = 0.00;
+    let hidden = false;
+    let txs = [];
+    let lastNotif = { sender: 'Lucas Almeida', amount: 150.00, time: 'Agora' };
+    let bannerTimer = null;
 
-    let state = {
-      balance: INITIAL_DATA.balance,
-      avatar: INITIAL_DATA.avatar,
-      hidden: INITIAL_DATA.hidden,
-      cofrinhos: INITIAL_DATA.cofrinhos.map(c => ({ ...c })),
-      history: INITIAL_DATA.history.map(h => ({ ...h }))
-    };
+    function brl(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
 
-    let pixDraft = { key: '', recipient: '', amount: 0 };
-    let cameraStream = null;
-    let cardRevealed = false;
-    let toastTimer = null;
-    let iosBannerTimer = null;
-    let swRegistration = null;
-    let simTimeouts = [];
-    let simCountdownInterval = null;
+    function save() {
+      localStorage.setItem(KEYS.balance, String(balance));
+      localStorage.setItem(KEYS.hidden, String(hidden));
+      localStorage.setItem(KEYS.txs, JSON.stringify(txs));
+      localStorage.setItem(KEYS.lastNotif, JSON.stringify(lastNotif));
+    }
 
-    // 1. Configuração PWA Manifest & Service Worker embutidos para Notificações no iPhone
-    function setupPwaManifestAndWorker() {
-      try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#11C76F"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="260" font-weight="800">P</text></svg>`;
-        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+    function load() {
+      const b = localStorage.getItem(KEYS.balance);
+      const h = localStorage.getItem(KEYS.hidden);
+      const t = localStorage.getItem(KEYS.txs);
+      const ln = localStorage.getItem(KEYS.lastNotif);
 
-        const manifestObj = {
-          name: 'PicPay • Carteira',
-          short_name: 'PicPay',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#11C76F',
-          theme_color: '#11C76F',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
-            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
-          ]
-        };
-
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestLink = document.getElementById('pwaManifestLink');
-        if (manifestLink) {
-          manifestLink.href = URL.createObjectURL(manifestBlob);
-        }
-
-        if ('serviceWorker' in navigator) {
-          const swCode = `
-            self.addEventListener('install', (e) => self.skipWaiting());
-            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-            self.addEventListener('notificationclick', (e) => {
-              e.notification.close();
-              e.waitUntil(
-                self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsArr) => {
-                  if (clientsArr.length > 0) return clientsArr[0].focus();
-                  return self.clients.openWindow('./');
-                })
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).then((reg) => {
-            swRegistration = reg;
-          }).catch(() => {});
-        }
-      } catch (err) {
-        console.warn('PWA setup fallback:', err);
+      balance = b !== null && !Number.isNaN(parseFloat(b)) ? parseFloat(b) : 0.00;
+      hidden = h === 'true';
+      if (t) {
+        try { txs = JSON.parse(t) || []; } catch (_) {}
       }
-    }
-
-    // Formatação BRL
-    function formatBRL(value) {
-      const num = Number(value);
-      const safe = Number.isFinite(num) ? num : 0;
-      return safe.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function parseBRL(rawInput) {
-      if (typeof rawInput === 'number') return Number.isFinite(rawInput) ? rawInput : NaN;
-      if (!rawInput) return NaN;
-      const cleaned = String(rawInput).trim().replace(/R\$/gi, '').replace(/\s+/g, '');
-      if (!cleaned) return NaN;
-      if (cleaned.includes(',') && cleaned.includes('.')) {
-        return Number(cleaned.replace(/\./g, '').replace(',', '.'));
-      }
-      if (cleaned.includes(',')) {
-        return Number(cleaned.replace(',', '.'));
-      }
-      return Number(cleaned);
-    }
-
-    function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // Persistência localStorage
-    function loadPersistedState() {
-      try {
-        const b = localStorage.getItem(STORAGE.BALANCE);
-        if (b !== null && Number.isFinite(Number(b)) && Number(b) >= 0) {
-          state.balance = Math.round(Number(b) * 100) / 100;
-        }
-        const av = localStorage.getItem(STORAGE.AVATAR);
-        if (typeof av === 'string' && av.startsWith('data:image/')) {
-          state.avatar = av;
-        }
-        const hid = localStorage.getItem(STORAGE.HIDDEN);
-        if (hid === 'true' || hid === 'false') {
-          state.hidden = hid === 'true';
-        }
-        const hist = localStorage.getItem(STORAGE.HISTORY);
-        if (hist) {
-          const parsedHist = JSON.parse(hist);
-          if (Array.isArray(parsedHist)) state.history = parsedHist;
-        }
-        const cof = localStorage.getItem(STORAGE.COFRINHOS);
-        if (cof) {
-          const parsedCof = JSON.parse(cof);
-          if (Array.isArray(parsedCof)) state.cofrinhos = parsedCof;
-        }
-      } catch (err) {
-        console.error('Erro ao ler localStorage:', err);
-      }
-    }
-
-    function persistBalance() {
-      try { localStorage.setItem(STORAGE.BALANCE, String(state.balance)); } catch (e) {}
-    }
-
-    function persistHistory() {
-      try { localStorage.setItem(STORAGE.HISTORY, JSON.stringify(state.history)); } catch (e) {}
-    }
-
-    function persistCofrinhos() {
-      try { localStorage.setItem(STORAGE.COFRINHOS, JSON.stringify(state.cofrinhos)); } catch (e) {}
-    }
-
-    function addHistoryEntry(title, subtitle, amount, dateLabel = 'Agora') {
-      const rounded = Math.round(Number(amount) * 100) / 100;
-      const now = new Date();
-      const fullDate = now.toLocaleString('pt-BR', {
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit', second: '2-digit'
-      });
-
-      state.history.unshift({
-        id: 'PP' + Date.now() + Math.floor(Math.random() * 900 + 100),
-        title,
-        subtitle,
-        amount: rounded,
-        type: rounded >= 0 ? 'in' : 'out',
-        dateLabel,
-        fullDate
-      });
-      persistHistory();
-      renderHistory();
-    }
-
-    // Avatar 44px Base64
-    function renderAvatar() {
-      const wrap = document.getElementById('avatarWrap');
-      const btn = document.getElementById('avatarBtn');
-      const img = document.getElementById('avatarImg');
-      if (state.avatar && state.avatar.startsWith('data:image/')) {
-        img.src = state.avatar;
-        btn.classList.add('has-photo');
-        wrap.classList.add('has-photo');
-      } else {
-        img.removeAttribute('src');
-        btn.classList.remove('has-photo');
-        wrap.classList.remove('has-photo');
-      }
-    }
-
-    function triggerAvatarUpload() {
-      document.getElementById('avatarFileInput').click();
-    }
-
-    function handleAvatarFileSelect(event) {
-      const file = event.target && event.target.files && event.target.files[0];
-      if (!file) return;
-      if (!file.type || !file.type.startsWith('image/')) {
-        showToast('Formato inválido', 'Selecione uma imagem JPG ou PNG.');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const res = e.target && e.target.result;
-        if (typeof res === 'string' && res.startsWith('data:image/')) {
-          state.avatar = res;
-          try { localStorage.setItem(STORAGE.AVATAR, res); } catch (err) {}
-          renderAvatar();
-        }
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function removeAvatarPhoto(event) {
-      if (event) event.stopPropagation();
-      state.avatar = '';
-      try { localStorage.removeItem(STORAGE.AVATAR); } catch (err) {}
-      renderAvatar();
-    }
-
-    // Saldo e Visibilidade
-    function toggleBalanceHidden() {
-      state.hidden = !state.hidden;
-      try { localStorage.setItem(STORAGE.HIDDEN, String(state.hidden)); } catch (err) {}
-      renderBalance();
-      renderHistory();
-      renderCofrinhosModal();
-      updatePixAvailableLabel();
-    }
-
-    function renderBalance() {
-      const textEl = document.getElementById('balanceValueText');
-      const eyeOpen = document.getElementById('iconEyeOpen');
-      const eyeClosed = document.getElementById('iconEyeClosed');
-      if (state.hidden) {
-        textEl.textContent = '••••••';
-        eyeOpen.style.display = 'none';
-        eyeClosed.style.display = 'block';
-      } else {
-        textEl.textContent = formatBRL(state.balance);
-        eyeOpen.style.display = 'block';
-        eyeClosed.style.display = 'none';
-      }
-    }
-
-    function openInlineBalanceEditor() {
-      const btn = document.getElementById('balanceDisplayBtn');
-      const editor = document.getElementById('balanceInlineEditor');
-      const input = document.getElementById('balanceInlineInput');
-      btn.style.display = 'none';
-      editor.classList.add('active');
-      input.value = state.balance.toFixed(2).replace('.', ',');
-      setTimeout(() => { input.focus(); input.select(); }, 30);
-    }
-
-    function closeInlineBalanceEditor() {
-      document.getElementById('balanceInlineEditor').classList.remove('active');
-      document.getElementById('balanceDisplayBtn').style.display = 'inline-flex';
-    }
-
-    function handleBalanceKeydown(e) {
-      if (e.key === 'Enter') { e.preventDefault(); commitInlineBalance(); }
-      if (e.key === 'Escape') { e.preventDefault(); closeInlineBalanceEditor(); }
-    }
-
-    function commitInlineBalance() {
-      const parsed = parseBRL(document.getElementById('balanceInlineInput').value);
-      if (!Number.isFinite(parsed) || parsed < 0) {
-        showToast('Valor inválido', 'Digite um saldo válido.');
-        return;
-      }
-      state.balance = Math.round(parsed * 100) / 100;
-      persistBalance();
-      renderBalance();
-      updatePixAvailableLabel();
-      closeInlineBalanceEditor();
-    }
-
-    // Extrato / Atividades
-    function renderHistory() {
-      const list = document.getElementById('historyList');
-      if (!list) return;
-      if (!state.history.length) {
-        list.innerHTML = '<div style="padding: 24px 0; text-align: center; font-size: 13px; color: var(--text-secondary);">Nenhuma atividade registrada.</div>';
-        return;
-      }
-
-      list.innerHTML = state.history.map((tx, idx) => {
-        const isIn = Number(tx.amount) >= 0;
-        const formatted = formatBRL(Math.abs(Number(tx.amount)));
-        const displayVal = state.hidden ? '••••••' : `${isIn ? '+' : '-'} ${formatted}`;
-        const iconSvg = isIn
-          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>'
-          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>';
-
-        return `
-          <div class="tx-row" onclick="openTxDetailModal(${idx})">
-            <div class="tx-left">
-              <div class="tx-icon ${isIn ? 'in' : 'out'}">${iconSvg}</div>
-              <div class="tx-info">
-                <div class="tx-title">${escapeHtml(tx.title)}</div>
-                <div class="tx-sub">${escapeHtml(tx.subtitle)}</div>
-              </div>
-            </div>
-            <div class="tx-right">
-              <div class="tx-amount ${isIn ? 'in' : 'out'}">${displayVal}</div>
-              <div class="tx-date">${escapeHtml(tx.dateLabel)}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function restoreDefaultHistory() {
-      state.history = INITIAL_DATA.history.map(h => ({ ...h }));
-      persistHistory();
-      renderHistory();
-      showToast('Extrato restaurado', 'Atividades iniciais redefinidas.');
-    }
-
-    function openTxDetailModal(index) {
-      const tx = state.history[index];
-      if (!tx) return;
-      const isIn = Number(tx.amount) >= 0;
-      document.getElementById('txDetailTitle').textContent = tx.title;
-      document.getElementById('txDetailSummary').innerHTML = `
-        <div class="summary-row">
-          <span class="summary-key">Valor</span>
-          <span class="summary-val highlight">${formatBRL(Math.abs(Number(tx.amount)))}</span>
-        </div>
-        <div class="summary-row">
-          <span class="summary-key">Tipo</span>
-          <span class="summary-val">${isIn ? 'Entrada em conta' : 'Saída de conta'}</span>
-        </div>
-        <div class="summary-row">
-          <span class="summary-key">Descrição</span>
-          <span class="summary-val">${escapeHtml(tx.subtitle)}</span>
-        </div>
-        <div class="summary-row">
-          <span class="summary-key">Data</span>
-          <span class="summary-val">${escapeHtml(tx.fullDate || tx.dateLabel)}</span>
-        </div>
-        <div class="summary-row">
-          <span class="summary-key">ID</span>
-          <span class="summary-val" style="font-family: ui-monospace, monospace; font-size: 12px;">${escapeHtml(tx.id)}</span>
-        </div>
-      `;
-      document.getElementById('txDetailBackdrop').classList.add('open');
-    }
-
-    function closeTxDetailModal() {
-      document.getElementById('txDetailBackdrop').classList.remove('open');
-    }
-
-    // Toast
-    function showToast(title, msg) {
-      const toast = document.getElementById('feedbackToast');
-      document.getElementById('feedbackToastText').textContent = title ? `${title}: ${msg}` : msg;
-      toast.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 2800);
-    }
-
-    function hideToast() {
-      document.getElementById('feedbackToast').classList.remove('show');
-    }
-
-    function handleBackdropClose(event, id, closeFn) {
-      if (event.target && event.target.id === id) closeFn();
-    }
-
-    // Fluxo Pix em 3 etapas
-    function updatePixAvailableLabel() {
-      const el = document.getElementById('pixAvailableBalance');
-      if (el) el.textContent = state.hidden ? '••••••' : formatBRL(state.balance);
-    }
-
-    function openPixFlow() {
-      closeInlineBalanceEditor();
-      pixDraft = { key: '', recipient: '', amount: 0 };
-      document.getElementById('pixKeyInput').value = '';
-      document.getElementById('pixRecipientInput').value = '';
-      document.getElementById('pixAmountInput').value = '';
-      clearPixErrors();
-      updatePixAvailableLabel();
-      setPixStep(1);
-      document.getElementById('pixModalBackdrop').classList.add('open');
-    }
-
-    function closePixFlow() {
-      document.getElementById('pixModalBackdrop').classList.remove('open');
-    }
-
-    function clearPixErrors() {
-      ['pixErrorStep1', 'pixErrorStep2'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { el.textContent = ''; el.classList.remove('show'); }
-      });
-    }
-
-    function showPixError(id, msg) {
-      const el = document.getElementById(id);
-      if (el) { el.textContent = msg; el.classList.add('show'); }
-    }
-
-    function setPixStep(step) {
-      ['pixPanelStep1', 'pixPanelStep2', 'pixPanelStep3'].forEach((id, i) => {
-        document.getElementById(id).classList.toggle('active', step === i + 1);
-      });
-      ['stepBar1', 'stepBar2', 'stepBar3'].forEach((id, i) => {
-        const bar = document.getElementById(id);
-        bar.className = 'step-bar';
-        if (step >= i + 1) bar.classList.add('active');
-      });
-      const tag = document.getElementById('pixStepTag');
-      const title = document.getElementById('pixSheetTitle');
-      if (step === 1) {
-        tag.textContent = 'Área Pix • Etapa 1 de 3';
-        title.textContent = 'Destinatário e valor';
-      } else if (step === 2) {
-        tag.textContent = 'Área Pix • Etapa 2 de 3';
-        title.textContent = 'Revise os dados';
-      } else {
-        tag.textContent = 'Área Pix • Etapa 3 de 3';
-        title.textContent = 'Transferência concluída';
-      }
-    }
-
-    function advanceToStep2() {
-      clearPixErrors();
-      const key = document.getElementById('pixKeyInput').value.trim();
-      const recipient = document.getElementById('pixRecipientInput').value.trim();
-      const parsed = parseBRL(document.getElementById('pixAmountInput').value);
-
-      if (!key) return showPixError('pixErrorStep1', 'Informe a chave Pix.');
-      if (!recipient) return showPixError('pixErrorStep1', 'Informe o nome de quem vai receber.');
-      if (!Number.isFinite(parsed) || parsed <= 0) return showPixError('pixErrorStep1', 'Digite um valor maior que R$ 0,00.');
-
-      const amount = Math.round(parsed * 100) / 100;
-      if (amount > state.balance) return showPixError('pixErrorStep1', 'Saldo insuficiente para essa transferência.');
-
-      pixDraft = { key, recipient, amount };
-      document.getElementById('reviewAmount').textContent = formatBRL(amount);
-      document.getElementById('reviewRecipient').textContent = recipient;
-      document.getElementById('reviewKey').textContent = key;
-      setPixStep(2);
-    }
-
-    function backToStep1() {
-      clearPixErrors();
-      setPixStep(1);
-    }
-
-    function confirmPixTransaction() {
-      clearPixErrors();
-      if (pixDraft.amount <= 0 || pixDraft.amount > state.balance) {
-        return showPixError('pixErrorStep2', 'Saldo insuficiente.');
-      }
-      state.balance = Math.round((state.balance - pixDraft.amount) * 100) / 100;
-      persistBalance();
-      renderBalance();
-      updatePixAvailableLabel();
-
-      const now = new Date();
-      const dtStr = now.toLocaleString('pt-BR', {
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit', second: '2-digit'
-      });
-      const authId = 'E' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + Math.floor(10000000 + Math.random() * 90000000);
-
-      addHistoryEntry('Pix enviado', `${pixDraft.recipient} • ${pixDraft.key}`, -pixDraft.amount, 'Agora');
-
-      document.getElementById('receiptAmount').textContent = formatBRL(pixDraft.amount);
-      document.getElementById('receiptRecipient').textContent = pixDraft.recipient;
-      document.getElementById('receiptKey').textContent = pixDraft.key;
-      document.getElementById('receiptDateTime').textContent = dtStr;
-      document.getElementById('receiptTxId').textContent = authId;
-      setPixStep(3);
-    }
-
-    // Pagar com Câmera Real (getUserMedia)
-    async function openPayCameraModal() {
-      closeInlineBalanceEditor();
-      document.getElementById('boletoCodeInput').value = '';
-      document.getElementById('boletoAmountInput').value = '';
-      const err = document.getElementById('payCameraError');
-      err.textContent = ''; err.classList.remove('show');
-
-      const box = document.getElementById('cameraBox');
-      const fallback = document.getElementById('cameraFallbackText');
-      const video = document.getElementById('cameraVideo');
-      box.classList.remove('live');
-      fallback.textContent = 'Iniciando câmera traseira... Se não abrir, toque em "Simular leitura QR" ou digite os dados abaixo.';
-
-      document.getElementById('payCameraBackdrop').classList.add('open');
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        fallback.textContent = 'Câmera indisponível neste navegador. Use "Simular leitura QR" ou digite o código abaixo.';
-        return;
-      }
-
-      try {
-        stopCameraStream();
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' } },
-          audio: false
-        });
-        video.srcObject = cameraStream;
-        await video.play();
-        box.classList.add('live');
-      } catch (e) {
-        fallback.textContent = 'Permissão de câmera negada ou indisponível. Toque em "Simular leitura QR" para continuar.';
-      }
-    }
-
-    function stopCameraStream() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(t => t.stop());
-        cameraStream = null;
-      }
-      const video = document.getElementById('cameraVideo');
-      if (video) video.srcObject = null;
-      const box = document.getElementById('cameraBox');
-      if (box) box.classList.remove('live');
-    }
-
-    function closePayCameraModal() {
-      stopCameraStream();
-      document.getElementById('payCameraBackdrop').classList.remove('open');
-    }
-
-    function simulateQrScan() {
-      const samples = [
-        { code: '00020126580014BR.GOV.BCB.PIX0136loja.centro@pix.com.br', val: '64,90' },
-        { code: '23793.38128 60000.000003 00000.000405 1 95120000012850', val: '128,50' },
-        { code: '00020126360014BR.GOV.BCB.PIX0114+5511998877665', val: '45,00' }
-      ];
-      const item = samples[Math.floor(Math.random() * samples.length)];
-      document.getElementById('boletoCodeInput').value = item.code;
-      document.getElementById('boletoAmountInput').value = item.val;
-      showToast('QR Code lido', 'Código e valor preenchidos.');
-    }
-
-    function confirmBoletoPayment() {
-      const err = document.getElementById('payCameraError');
-      err.textContent = ''; err.classList.remove('show');
-
-      const code = document.getElementById('boletoCodeInput').value.trim();
-      const parsed = parseBRL(document.getElementById('boletoAmountInput').value);
-
-      if (!code) {
-        err.textContent = 'Leia ou informe o código QR / boleto.';
-        err.classList.add('show');
-        return;
-      }
-      if (!Number.isFinite(parsed) || parsed <= 0) {
-        err.textContent = 'Digite um valor válido maior que R$ 0,00.';
-        err.classList.add('show');
-        return;
-      }
-      const amount = Math.round(parsed * 100) / 100;
-      if (amount > state.balance) {
-        err.textContent = 'Saldo insuficiente para concluir o pagamento.';
-        err.classList.add('show');
-        return;
-      }
-
-      state.balance = Math.round((state.balance - amount) * 100) / 100;
-      persistBalance();
-      renderBalance();
-      updatePixAvailableLabel();
-
-      const shortCode = code.length > 20 ? code.slice(0, 20) + '…' : code;
-      addHistoryEntry('Pagamento QR / Boleto', shortCode, -amount, 'Agora');
-      closePayCameraModal();
-      showToast('Pagamento realizado', `${formatBRL(amount)} pago com saldo.`);
-    }
-
-    // Cofrinhos Interativos
-    function openCofrinhosModal() {
-      closeInlineBalanceEditor();
-      const err = document.getElementById('cofrinhosError');
-      err.textContent = ''; err.classList.remove('show');
-      renderCofrinhosModal();
-      document.getElementById('cofrinhosBackdrop').classList.add('open');
-    }
-
-    function closeCofrinhosModal() {
-      document.getElementById('cofrinhosBackdrop').classList.remove('open');
-    }
-
-    function renderCofrinhosModal() {
-      const totalSaved = state.cofrinhos.reduce((acc, c) => acc + Number(c.saved || 0), 0);
-      const totalEl = document.getElementById('cofrinhosTotalText');
-      const freeEl = document.getElementById('cofrinhoFreeBalance');
-      const listEl = document.getElementById('cofrinhosList');
-
-      if (totalEl) totalEl.textContent = state.hidden ? '••••••' : formatBRL(totalSaved);
-      if (freeEl) freeEl.textContent = state.hidden ? '••••••' : formatBRL(state.balance);
-      if (!listEl) return;
-
-      if (!state.cofrinhos.length) {
-        listEl.innerHTML = '<div style="text-align:center; padding: 14px; font-size: 13px; color: var(--text-secondary);">Nenhum cofrinho criado ainda.</div>';
-        return;
-      }
-
-      listEl.innerHTML = state.cofrinhos.map(c => {
-        const goal = Math.max(Number(c.goal || 1000), 1);
-        const pct = Math.min(100, Math.round((Number(c.saved || 0) / goal) * 100));
-        return `
-          <div class="cofrinho-card">
-            <div class="cofrinho-card-top">
-              <div>
-                <div class="cofrinho-name">${escapeHtml(c.name)}</div>
-                <div class="cofrinho-goal">Meta: ${state.hidden ? '••••••' : formatBRL(goal)} (${pct}%)</div>
-              </div>
-              <div class="cofrinho-saved">${state.hidden ? '••••••' : formatBRL(c.saved)}</div>
-            </div>
-            <div class="cofrinho-progress-track">
-              <div class="cofrinho-progress-fill" style="width: ${pct}%;"></div>
-            </div>
-            <div class="cofrinho-actions">
-              <button type="button" class="mini-btn-deposit" onclick="moveCofrinho('${escapeHtml(c.id)}', 'deposit')">+ Guardar</button>
-              <button type="button" class="mini-btn-withdraw" onclick="moveCofrinho('${escapeHtml(c.id)}', 'withdraw')">Resgatar</button>
-              <button type="button" class="mini-btn-del" onclick="deleteCofrinho('${escapeHtml(c.id)}')" title="Excluir cofrinho">✕</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function createNewCofrinho() {
-      const err = document.getElementById('cofrinhosError');
-      err.textContent = ''; err.classList.remove('show');
-
-      const name = document.getElementById('newCofrinhoName').value.trim();
-      const goalParsed = parseBRL(document.getElementById('newCofrinhoGoal').value);
-
-      if (!name) {
-        err.textContent = 'Digite um nome para o Cofrinho.';
-        err.classList.add('show');
-        return;
-      }
-      const goal = Number.isFinite(goalParsed) && goalParsed > 0 ? Math.round(goalParsed * 100) / 100 : 1000;
-      state.cofrinhos.push({ id: 'cof-' + Date.now(), name, saved: 0, goal });
-      persistCofrinhos();
-      document.getElementById('newCofrinhoName').value = '';
-      document.getElementById('newCofrinhoGoal').value = '';
-      renderCofrinhosModal();
-      showToast('Cofrinho criado', `"${name}" pronto para guardar.`);
-    }
-
-    function moveCofrinho(id, mode) {
-      const err = document.getElementById('cofrinhosError');
-      err.textContent = ''; err.classList.remove('show');
-
-      const parsed = parseBRL(document.getElementById('cofrinhoMoveAmount').value);
-      if (!Number.isFinite(parsed) || parsed <= 0) {
-        err.textContent = 'Informe o valor acima antes de guardar ou resgatar.';
-        err.classList.add('show');
-        return;
-      }
-      const amount = Math.round(parsed * 100) / 100;
-      const target = state.cofrinhos.find(c => c.id === id);
-      if (!target) return;
-
-      if (mode === 'deposit') {
-        if (amount > state.balance) {
-          err.textContent = 'Saldo em conta insuficiente.';
-          err.classList.add('show');
-          return;
-        }
-        state.balance = Math.round((state.balance - amount) * 100) / 100;
-        target.saved = Math.round((Number(target.saved || 0) + amount) * 100) / 100;
-        persistBalance();
-        persistCofrinhos();
-        renderBalance();
-        updatePixAvailableLabel();
-        addHistoryEntry('Guardado no Cofrinho', target.name, -amount, 'Agora');
-        renderCofrinhosModal();
-        showToast('Guardado', `${formatBRL(amount)} em ${target.name}.`);
-      } else {
-        if (amount > Number(target.saved || 0)) {
-          err.textContent = 'Valor maior que o saldo deste Cofrinho.';
-          err.classList.add('show');
-          return;
-        }
-        target.saved = Math.round((Number(target.saved || 0) - amount) * 100) / 100;
-        state.balance = Math.round((state.balance + amount) * 100) / 100;
-        persistBalance();
-        persistCofrinhos();
-        renderBalance();
-        updatePixAvailableLabel();
-        addHistoryEntry('Resgate de Cofrinho', target.name, amount, 'Agora');
-        renderCofrinhosModal();
-        showToast('Resgatado', `${formatBRL(amount)} voltou para o saldo.`);
-      }
-    }
-
-    function deleteCofrinho(id) {
-      const idx = state.cofrinhos.findIndex(c => c.id === id);
-      if (idx === -1) return;
-      const item = state.cofrinhos[idx];
-      if (Number(item.saved || 0) > 0) {
-        state.balance = Math.round((state.balance + Number(item.saved)) * 100) / 100;
-        persistBalance();
-        renderBalance();
-        updatePixAvailableLabel();
-        addHistoryEntry('Cofrinho encerrado', `${item.name} • Saldo devolvido`, Number(item.saved), 'Agora');
-      }
-      state.cofrinhos.splice(idx, 1);
-      persistCofrinhos();
-      renderCofrinhosModal();
-      showToast('Cofrinho removido', item.name);
-    }
-
-    // Cobrar
-    function openCobrarModal() {
-      closeInlineBalanceEditor();
-      document.getElementById('chargeDescInput').value = '';
-      document.getElementById('chargeValInput').value = '';
-      document.getElementById('cobrarBackdrop').classList.add('open');
-    }
-
-    function closeCobrarModal() {
-      document.getElementById('cobrarBackdrop').classList.remove('open');
-    }
-
-    function copyChargeLink() {
-      const desc = document.getElementById('chargeDescInput').value.trim() || 'Cobrança PicPay';
-      const val = parseBRL(document.getElementById('chargeValInput').value);
-      const valText = Number.isFinite(val) && val > 0 ? formatBRL(val) : 'valor aberto';
-      const code = `00020126330014BR.GOV.BCB.PIX0111MATHEUS.PIX5204000053039865802BR5907MATHEUS6009SAO PAULO62070503***6304`;
-
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = `${desc} (${valText}) - ${code}`;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch (e) {}
-
-      closeCobrarModal();
-      showToast('Cobrança copiada', `${desc} • ${valText}`);
-    }
-
-    // Cartões
-    function openCartoesModal() {
-      closeInlineBalanceEditor();
-      cardRevealed = false;
-      updateCardVisual();
-      document.getElementById('cartoesBackdrop').classList.add('open');
-    }
-
-    function closeCartoesModal() {
-      document.getElementById('cartoesBackdrop').classList.remove('open');
-    }
-
-    function toggleCardDetails() {
-      cardRevealed = !cardRevealed;
-      updateCardVisual();
-    }
-
-    function updateCardVisual() {
-      document.getElementById('cardNumberDisplay').textContent = cardRevealed ? '5412 8890 3412 7394' : '•••• •••• •••• 7394';
-      document.getElementById('cardCvvDisplay').textContent = cardRevealed ? 'VAL 09/30 • CVV 842' : 'VAL 09/30 • CVV •••';
-      document.getElementById('cardLimitDisplay').textContent = state.hidden ? '••••••' : 'R$ 6.200,00';
-    }
-
-    // =========================================================================
-    // SISTEMA OCULTO DE NOTIFICAÇÕES DE TRANSFERÊNCIA RECEBIDA (LONG-PRESS)
-    // =========================================================================
-    function bindLongPressOnGreeting() {
-      const area = document.getElementById('greetingHoldArea');
-      if (!area) return;
-
-      let pressTimer = null;
-
-      const startHold = () => {
-        area.classList.add('holding');
-        pressTimer = setTimeout(() => {
-          area.classList.remove('holding');
-          openNotifSimModal();
-        }, 1500);
-      };
-
-      const cancelHold = () => {
-        area.classList.remove('holding');
-        if (pressTimer) {
-          clearTimeout(pressTimer);
-          pressTimer = null;
-        }
-      };
-
-      area.addEventListener('touchstart', startHold, { passive: true });
-      area.addEventListener('touchend', cancelHold);
-      area.addEventListener('touchmove', cancelHold);
-      area.addEventListener('touchcancel', cancelHold);
-      area.addEventListener('mousedown', startHold);
-      area.addEventListener('mouseup', cancelHold);
-      area.addEventListener('mouseleave', cancelHold);
-    }
-
-    function openNotifSimModal() {
-      updatePermissionButtonLabel();
-      document.getElementById('simErrorBanner').classList.remove('show');
-      document.getElementById('notifSimBackdrop').classList.add('open');
-    }
-
-    function closeNotifSimModal() {
-      document.getElementById('notifSimBackdrop').classList.remove('open');
-    }
-
-    function updatePermissionButtonLabel() {
-      const btn = document.getElementById('enableNativeNotifBtn');
-      if (!btn) return;
-      if (!('Notification' in window)) {
-        btn.textContent = 'Notificação nativa: adicione à Tela de Início do iPhone';
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        btn.textContent = '✓ Notificações do iPhone ativadas';
-      } else if (Notification.permission === 'denied') {
-        btn.textContent = 'Permissão bloqueada nos Ajustes do iPhone';
-      } else {
-        btn.textContent = 'Ativar Notificações na Tela de Bloqueio (iPhone)';
-      }
-    }
-
-    async function requestIosNotificationPermission() {
-      if (!('Notification' in window)) {
-        showToast('Tela de Início', 'No Safari, toque em Compartilhar > Adicionar à Tela de Início primeiro.');
-        return;
-      }
-      try {
-        const perm = await Notification.requestPermission();
-        updatePermissionButtonLabel();
-        if (perm === 'granted') {
-          showToast('Ativado', 'Notificações na tela de bloqueio liberadas.');
-        } else {
-          showToast('Aviso', 'Permissão não concedida.');
-        }
-      } catch (e) {
-        showToast('Aviso', 'Adicione o app à Tela de Início para ativar.');
-      }
-    }
-
-    function playGentleChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc1.type = 'sine';
-        osc2.type = 'sine';
-        osc1.frequency.setValueAtTime(880, now);
-        osc2.frequency.setValueAtTime(1318.5, now + 0.08);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-
-        osc1.connect(gain);
-        osc2.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc1.start(now);
-        osc2.start(now + 0.08);
-        osc1.stop(now + 0.45);
-        osc2.stop(now + 0.45);
-      } catch (e) {}
-    }
-
-    function showIosPushBanner(text) {
-      const banner = document.getElementById('iosPushBanner');
-      const msgEl = document.getElementById('iosPushBannerMsg');
-      msgEl.textContent = text;
-      banner.classList.add('visible');
-      if (iosBannerTimer) clearTimeout(iosBannerTimer);
-      iosBannerTimer = setTimeout(hideIosPushBanner, 4200);
-    }
-
-    function hideIosPushBanner() {
-      document.getElementById('iosPushBanner').classList.remove('visible');
-    }
-
-    async function triggerSingleIncomingTransfer(sender, amount) {
-      const formatted = formatBRL(amount);
-      const bodyText = `Você recebeu uma transferência de ${formatted} de ${sender}.`;
-
-      // Credita saldo e adiciona no histórico
-      state.balance = Math.round((state.balance + amount) * 100) / 100;
-      persistBalance();
-      renderBalance();
-      updatePixAvailableLabel();
-      addHistoryEntry('Transferência recebida', `${sender} • Pix`, amount, 'Agora');
-
-      document.getElementById('bellNotifDot').classList.add('active');
-      playGentleChime();
-      showIosPushBanner(bodyText);
-
-      // Dispara notificação nativa (tela de bloqueio do iPhone quando em PWA)
-      if ('Notification' in window && Notification.permission === 'granted') {
-        const title = 'Transferência recebida';
-        const options = {
-          body: bodyText,
-          tag: 'pix-in-' + Date.now(),
-          renotify: true
-        };
+      if (ln) {
         try {
-          if (swRegistration && swRegistration.showNotification) {
-            await swRegistration.showNotification(title, options);
-          } else {
-            new Notification(title, options);
-          }
-        } catch (err) {
-          try { new Notification(title, options); } catch (e) {}
-        }
+          const parsed = JSON.parse(ln);
+          if (parsed && parsed.sender) lastNotif = parsed;
+        } catch (_) {}
       }
     }
 
-    function cancelNotificationSimulation() {
-      simTimeouts.forEach(id => clearTimeout(id));
-      simTimeouts = [];
-      if (simCountdownInterval) {
-        clearInterval(simCountdownInterval);
-        simCountdownInterval = null;
-      }
-      const statusBox = document.getElementById('simStatusBox');
-      const cancelBtn = document.getElementById('cancelSimBtn');
-      if (statusBox) { statusBox.classList.remove('active'); statusBox.textContent = ''; }
-      if (cancelBtn) cancelBtn.style.display = 'none';
+    function render() {
+      document.getElementById('balanceDisplay').textContent = hidden ? 'R$ •••••' : brl(balance);
+      document.getElementById('manualBalanceInput').value = balance.toFixed(2);
+      document.getElementById('lastNotifSummary').innerHTML =
+        `Última: <strong>${lastNotif.sender}</strong> &bull; <strong>${brl(lastNotif.amount)}</strong>`;
     }
 
-    function startNotificationSimulation() {
-      const err = document.getElementById('simErrorBanner');
-      err.textContent = ''; err.classList.remove('show');
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
 
-      const sender = document.getElementById('simSenderInput').value.trim() || 'Remetente Pix';
-      const parsedAmount = parseBRL(document.getElementById('simAmountInput').value);
-      const count = Math.min(20, Math.max(1, parseInt(document.getElementById('simCountInput').value, 10) || 1));
-      const initialDelaySec = Math.min(60, Math.max(0, parseInt(document.getElementById('simDelayInput').value, 10) || 0));
-      const intervalSec = Math.min(60, Math.max(1, parseInt(document.getElementById('simIntervalInput').value, 10) || 3));
+    function showBanner(sender, amount, timeLabel = 'Agora') {
+      document.getElementById('notifSender').textContent = sender;
+      document.getElementById('notifAmount').textContent = brl(amount);
+      document.getElementById('notifTime').textContent = timeLabel;
 
-      if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
-        err.textContent = 'Informe um valor válido maior que R$ 0,00.';
-        err.classList.add('show');
-        return;
-      }
+      if (navigator.vibrate) navigator.vibrate([70, 35, 70]);
 
-      const amount = Math.round(parsedAmount * 100) / 100;
-      cancelNotificationSimulation();
+      const el = document.getElementById('notifBanner');
+      el.classList.remove('show');
+      void el.offsetWidth;
+      el.classList.add('show');
 
-      const statusBox = document.getElementById('simStatusBox');
-      const cancelBtn = document.getElementById('cancelSimBtn');
-      cancelBtn.style.display = 'block';
-      statusBox.classList.add('active');
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => el.classList.remove('show'), 4200);
+    }
 
-      let remainingDelay = initialDelaySec;
-      if (remainingDelay > 0) {
-        statusBox.textContent = `Agendado: ${count}x de ${formatBRL(amount)} (${sender}). Começa em ${remainingDelay}s — pode bloquear a tela agora.`;
-        simCountdownInterval = setInterval(() => {
-          remainingDelay -= 1;
-          if (remainingDelay > 0) {
-            statusBox.textContent = `Começa em ${remainingDelay}s — bloqueie a tela do iPhone se quiser ver na tela bloqueada.`;
-          } else {
-            clearInterval(simCountdownInterval);
-            simCountdownInterval = null;
-            statusBox.textContent = `Enviando ${count} transferências...`;
-          }
-        }, 1000);
+    function replayLastNotification() {
+      closePanel();
+      showBanner(lastNotif.sender, lastNotif.amount, 'Agora');
+    }
+
+    function openPanel() {
+      render();
+      document.getElementById('secretPanel').classList.add('open');
+    }
+
+    function closePanel() {
+      document.getElementById('secretPanel').classList.remove('open');
+    }
+
+    function openExtrato() {
+      const list = document.getElementById('txList');
+      if (!txs.length) {
+        list.innerHTML = '<p style="color:#6C6C75;font-size:14px;">Nenhuma movimentação ainda.</p>';
       } else {
-        statusBox.textContent = `Enviando ${count} transferências agora...`;
+        list.innerHTML = txs.map((item) => `
+          <div class="tx-row">
+            <div>
+              <div class="tx-name">Transferência recebida</div>
+              <div class="tx-sub">${item.name} &bull; Pix</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="tx-val">+ ${brl(item.amount)}</div>
+              <div class="tx-sub">${item.time}</div>
+            </div>
+          </div>
+        `).join('');
       }
-
-      for (let i = 0; i < count; i++) {
-        const triggerMs = (initialDelaySec + i * intervalSec) * 1000;
-        const tid = setTimeout(() => {
-          triggerSingleIncomingTransfer(sender, amount);
-          if (i === count - 1) {
-            statusBox.textContent = `Concluído! ${count} transferência(s) de ${formatBRL(amount)} recebida(s).`;
-            cancelBtn.style.display = 'none';
-          } else {
-            statusBox.textContent = `Recebida ${i + 1} de ${count}...`;
-          }
-        }, triggerMs);
-        simTimeouts.push(tid);
-      }
-
-      closeNotifSimModal();
-      showToast('Agendado', `${count}x de ${formatBRL(amount)} iniciando em ${initialDelaySec}s.`);
+      document.getElementById('extratoModal').classList.add('open');
     }
 
-    // Inicialização
+    function closeExtrato() {
+      document.getElementById('extratoModal').classList.remove('open');
+    }
+
+    function applyManualBalance() {
+      const val = parseFloat(document.getElementById('manualBalanceInput').value);
+      if (Number.isNaN(val)) return;
+      balance = Number(val.toFixed(2));
+      save();
+      render();
+      closePanel();
+    }
+
+    function triggerTransfer() {
+      const sender = document.getElementById('senderInput').value.trim() || 'Lucas Almeida';
+      const amount = parseFloat(document.getElementById('amountInput').value);
+      const delaySec = Math.max(0, parseFloat(document.getElementById('delayInput').value) || 0);
+      if (Number.isNaN(amount) || amount <= 0) return;
+
+      closePanel();
+      setTimeout(() => {
+        balance = Number((balance + amount).toFixed(2));
+        txs.unshift({ name: sender, amount, time: 'Agora' });
+        lastNotif = { sender, amount, time: 'Agora' };
+        save();
+        render();
+        showBanner(sender, amount, 'Agora');
+      }, delaySec * 1000);
+    }
+
+    function quickSelectSender(name) {
+      document.getElementById('senderInput').value = name;
+      openPanel();
+    }
+
+    function resetAll() {
+      balance = 0.00;
+      txs = [];
+      save();
+      render();
+      closePanel();
+    }
+
+    // Segurar 1.5s no avatar ou no saldo para abrir o painel secreto
+    let holdTimer = null;
+    function startHold() {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(openPanel, 1500);
+    }
+    function stopHold() {
+      clearTimeout(holdTimer);
+    }
+
+    ['holdTrigger', 'balanceDisplay'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('touchstart', startHold, { passive: true });
+      el.addEventListener('touchend', stopHold);
+      el.addEventListener('touchcancel', stopHold);
+      el.addEventListener('mousedown', startHold);
+      el.addEventListener('mouseup', stopHold);
+      el.addEventListener('mouseleave', stopHold);
+    });
+
+    document.getElementById('eyeToggle').addEventListener('click', () => {
+      hidden = !hidden;
+      save();
+      render();
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
-      setupPwaManifestAndWorker();
-      loadPersistedState();
-      renderAvatar();
-      renderBalance();
-      renderHistory();
-      updatePixAvailableLabel();
-      bindLongPressOnGreeting();
+      load();
+      render();
     });
   </script>
 </body>
